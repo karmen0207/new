@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f1e5">
+<link rel="icon" href="data:,">
+<title>自學八字</title>
+<meta name="description" content="按《八字命理學基礎教程》十三章＋附錄逐章自學，附零基礎詳細講解、四階段學習路線、詞彙表、圖表、閃卡、測驗、十神練習、工作表。">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f7f1e5; --surface:#fffaf0; --text:#23201b; --dim:#6f6455;
+  --border:#e0d2b8; --accent:#b35c2e; --on-accent:#fffaf0;
+  --green:#4a7c59; --red:#c0392b; --ink:#23201b; --ink-text:#f7f1e5;
+  --serif:"Songti TC","Noto Serif TC","PMingLiU","MingLiU",serif;
+  --sans:system-ui,-apple-system,"PingFang TC","PingFang HK","Microsoft JhengHei","Noto Sans TC",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#1c1915;--surface:#29241d;--text:#f0e7d7;--dim:#b3a58d;--border:#463c2e;--accent:#d98a54;--on-accent:#241a10;--green:#7fb08c;--red:#e07a6a;--ink:#14110d;--ink-text:#f7f1e5;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:18px 16px 120px}
+h1{font-family:var(--serif);font-size:30px;line-height:1.3;margin:4px 0 6px}
+h2.sec{font-family:var(--serif);font-size:23px;margin:32px 0 12px}
+h3{font-family:var(--serif);font-size:19px;margin:0 0 4px}
+p{margin:6px 0}
+.dim{color:var(--dim)} .small{font-size:14px} .tiny{font-size:12.5px}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min-height:36px;padding:0}
+button:disabled{opacity:.4;cursor:default}
+input,select,textarea{font:inherit;color:var(--text)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px}
+.btn{display:inline-block;border-radius:999px;padding:11px 22px;font-weight:700;font-size:17px;text-align:center}
+.btn-p{background:var(--accent);color:var(--on-accent)}
+.btn-o{border:2px solid var(--accent);color:var(--accent);background:var(--surface)}
+.btn-n{border:1px solid var(--border);background:var(--surface);font-weight:600}
+.btn-block{display:block;width:100%}
+.chip{display:inline-block;border:1px solid var(--accent);background:var(--surface);border-radius:999px;padding:5px 13px;font-family:var(--serif);font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 4px}
+.notice{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:15px}
+.notice button{font-size:20px;padding:2px 10px}
+.progress-wrap{display:flex;gap:18px;align-items:center;margin-top:18px}
+.ring{width:92px;height:92px;flex-shrink:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;min-height:44px}
+.tile b{font-family:var(--serif);font-size:20px;display:block}
+.tile span{color:var(--dim);font-size:14px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rowbtn{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:13px 15px}
+.badge{flex-shrink:0;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:14px;font-weight:700;border:1px solid var(--border);color:var(--dim)}
+.badge.done{background:var(--green);border-color:var(--green);color:#fff}
+.pill{display:inline-block;border-radius:999px;padding:2px 11px;font-size:12.5px;font-weight:700;border:1px solid var(--border);color:var(--dim)}
+.pill.done{background:var(--green);border-color:var(--green);color:#fff}
+.search{width:100%;border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:12px 14px;font-size:17px;outline:none}
+.search:focus{border-color:var(--accent)}
+.mainline{border:2px solid var(--accent);background:var(--surface);border-radius:16px;padding:16px;margin-top:14px}
+.mainline .lab{font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--accent)}
+.mainline .txt{font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.6;margin-top:4px}
+.pitfall{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 15px;line-height:1.65}
+.pitfall b{color:var(--accent);margin-right:8px}
+.mnemonic{background:var(--ink);border-radius:16px;padding:20px;text-align:center}
+.mnemonic p{font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.9;color:var(--ink-text);margin:0}
+.backlink{color:var(--accent);font-weight:700;padding:8px 4px 8px 0}
+.navrow{display:flex;gap:12px;margin-top:16px}
+.navrow .btn{flex:1}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+.tblwrap{border:1px solid var(--border);border-radius:12px;overflow:hidden}
+th{background:var(--bg);font-family:var(--serif);font-size:15.5px;text-align:left;padding:9px 11px}
+td{padding:9px 11px;vertical-align:top;line-height:1.55;word-break:break-word}
+tr.alt td{background:color-mix(in srgb,var(--bg) 55%,transparent)}
+td:first-child{font-weight:700}
+.chart-note{color:var(--dim);font-size:14.5px;line-height:1.65;margin-top:12px}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pillar{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:9px 5px;text-align:center}
+.pillar .pn{font-family:var(--serif);font-weight:700}
+.pillar .cell{background:var(--surface);border-radius:8px;padding:8px 2px;margin-top:7px;font-size:14px;font-weight:600;line-height:1.4}
+.pillar .note{color:var(--dim);font-size:12px;line-height:1.6;margin-top:7px;white-space:pre-line}
+.chain{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px}
+.chain .step{border:2px solid var(--accent);background:var(--bg);border-radius:12px;padding:8px 13px;text-align:center}
+.chain .step b{font-family:var(--serif);font-size:18px;display:block}
+.chain .step span{color:var(--dim);font-size:12px}
+.mirrors{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mirror{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:13px;text-align:center}
+.mirror b{font-family:var(--serif);font-size:18px;color:var(--accent);display:block}
+.mirror span{font-size:14px;line-height:1.65;white-space:pre-line}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.steps li{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px}
+.steps .n{flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--serif);font-weight:700;display:flex;align-items:center;justify-content:center}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.filters button{border-radius:999px;padding:8px 16px;font-weight:700;border:1px solid var(--border);background:var(--surface)}
+.filters button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.flashcard{width:100%;min-height:260px;border:2px solid var(--accent);background:var(--surface);border-radius:22px;padding:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
+.flashcard .lab{font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--accent)}
+.flashcard .front{font-family:var(--serif);font-size:25px;font-weight:700;line-height:1.55}
+.flashcard .back{font-family:var(--serif);font-size:20px;line-height:1.7}
+.markrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.btn-unknown{border:2px solid var(--red);color:var(--red);border-radius:999px;padding:12px;font-size:18px;font-weight:700;background:var(--surface)}
+.btn-known{background:var(--green);color:#fff;border-radius:999px;padding:12px;font-size:18px;font-weight:700}
+.pager{display:flex;justify-content:space-between;margin-top:12px}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--border);background:var(--surface);border-radius:16px;padding:14px 16px;font-size:18px;margin-top:11px}
+.opt.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 12%,var(--surface))}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--surface))}
+.opt.faded{opacity:.55}
+.bar{height:8px;border-radius:99px;background:var(--border);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--accent)}
+select.ganzhi{width:100%;border:1px solid var(--border);background:var(--bg);border-radius:9px;padding:9px 2px;text-align:center;font-family:var(--serif);font-size:21px;font-weight:700;margin-top:8px}
+.god{font-size:13px;font-weight:700;margin-top:5px;min-height:20px}
+.hidden-gan{color:var(--dim);font-size:12px;line-height:1.65;margin-top:5px;word-break:break-all}
+label.flab{font-weight:700;display:block;margin-top:14px}
+input.txt,textarea.txt{width:100%;border:1px solid var(--border);background:var(--bg);border-radius:12px;padding:11px 13px;font-size:17px;outline:none;margin-top:5px}
+textarea.txt{line-height:1.65;resize:vertical}
+input.txt:focus,textarea.txt:focus{border-color:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--border);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));z-index:20}
+nav.tabs .inner{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 6px;font-size:12.5px;color:var(--dim);min-height:56px}
+nav.tabs button .ic{width:29px;height:29px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:14.5px}
+nav.tabs button.on{color:var(--accent);font-weight:700}
+nav.tabs button.on .ic{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+footer.foot{text-align:center;color:var(--dim);font-size:12.5px;line-height:1.8;margin-top:36px}
+
+.beginner{border:2px solid var(--green);background:var(--surface);border-radius:18px;padding:18px;margin-top:18px}
+.beginner .lab{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--green)}
+.beginner h2{font-family:var(--serif);font-size:24px;margin:4px 0 4px}
+.beginner .intro{color:var(--dim);line-height:1.75;margin:0 0 6px}
+.b-item{border-top:1px solid var(--border);padding:14px 0 4px}
+.b-item h3{font-size:20px;color:var(--accent)}
+.b-item p{font-size:18px;line-height:1.95;margin:4px 0 10px}
+details.answer{margin:4px 0 12px}
+details.answer summary{cursor:pointer;font-weight:700;color:var(--green);padding:10px 0;min-height:44px}
+details.answer p{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.roadmap{display:grid;gap:12px}
+.stage{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px}
+.stage .no{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700}
+.stage h3{font-size:21px;margin:8px 0 2px}
+.stage p{color:var(--dim);line-height:1.75;margin:2px 0 10px}
+.stage .links{display:flex;flex-wrap:wrap;gap:8px}
+.stage .links button{border:1px solid var(--accent);color:var(--accent);background:var(--bg);border-radius:999px;padding:8px 14px;font-weight:700;min-height:44px}
+details.glossary{background:var(--surface);border:2px solid var(--accent);border-radius:16px;padding:6px 18px;margin-top:14px}
+details.glossary summary{cursor:pointer;font-family:var(--serif);font-size:21px;font-weight:700;padding:14px 0;min-height:44px}
+details.glossary dl{margin:0 0 14px}
+details.glossary dt{font-family:var(--serif);font-weight:700;color:var(--accent);font-size:18px;margin-top:12px}
+details.glossary dd{margin:2px 0 0;line-height:1.8;font-size:17px}
+@media (max-width:420px){h1{font-size:27px}.flashcard .front{font-size:22px}}
+@media print{nav.tabs{display:none}main{padding-bottom:20px}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav class="tabs" aria-label="主要分頁"><div class="inner" id="tabbar"></div></nav>
+<script>
+"use strict";
+// 課程內容：按《八字命理學基礎教程》（陸致極，萬里機構，2016）已核實章節
+// 與 LEE 的重點筆記，用自己的文字概括；圖表為原創重繪，非原書截圖。
+
+
+const FLOW = ["排盤符號", "強弱調候", "格局形象", "定用神忌神", "大運流年四鏡", "六親財官實務"];
+
+const CHAPTERS = [
+  {
+    id: "ch1", num: "第一章", title: "甚麼是命理學？", pages: "p.15–29",
+    mainline: "根：天人合一＋陰陽五行；體：命與運；法：黑箱反推＋多視角＋實證假說。",
+    sections: [
+      { h: "天人合一", body: "人同天地唔係割裂，而係同一整體入面互相感應，「氣」係連繫兩者嘅傳統概念。先建立「出生時空可能同人生有關」嘅前提，否則干支只係符號遊戲。" },
+      { h: "陰陽", body: "陰陽係對立又互根、此消彼長嘅兩面，重點係相對同轉化，唔係絕對標籤。唔係黑白兩盒顏料，係同一盞燈嘅光暗比例。" },
+      { h: "五行", body: "木火土金水唔只係物質，係五類性質／運動傾向；相生係扶助推動，相剋係制約平衡。五行似五個部門，重要係邊個生邊個、邊個管邊個、成個系統平唔平衡。" },
+      { h: "命和運", body: "命＝出生結構／潛質底盤；運＝隨時間展開嘅階段變化。命係車嘅型號性能，運係路況；同一架車，山路同高速表現唔同，要合睇。" },
+      { h: "黑箱理論", body: "出生時間係輸入，人生歷程／潛質係輸出，中間機制未完全透明。方法係由大量輸入—輸出對應反推箱入面規則，但推論要接受觀察驗證。" },
+      { h: "多視角分析", body: "唔好用單一角度定生死，要用五行、十神、格局、四柱互動、大運流年等層次交叉睇。醫生唔會只睇體溫就落診。" },
+      { h: "一個偉大的假說", body: "「出生時空結構同人生軌跡有相關性」係可檢驗假說，唔係已證實定律。珍惜假說，但唔迷信結論；用數據同相關研究再實證。" },
+    ],
+    pitfalls: ["五行「木」唔係真係一嚿木，係一類性質／傾向。", "相剋唔等於壞事；剋係制約，冇制約反而失衡。生亦唔係越多越好。", "命係底盤，運係路況；唔好用一時運勢否定全盤。", "相關唔等於因果；作者講假說，唔係已證明出生時間造成某件事。"],
+    mnemonic: ["天人一體氣相連，陰陽互根五行旋；", "命係底盤運係路，黑箱反推多面觀；", "假說珍惜須實證，相關未等因果言。"],
+    selfTest: [
+      { q: "作者點解先講天人合一，先講八字？", hint: "先要有「出生時空同人生可能有關」嘅前提，干支先唔係純符號遊戲。" },
+      { q: "陰陽同五行各自解決咩問題？", hint: "陰陽講相對、互根、轉化；五行講五類性質之間嘅生剋平衡。" },
+      { q: "用車同路比喻，邊部分係命、邊部分係運？", hint: "車嘅型號性能＝命（底盤）；路況＝運（階段變化）。" },
+      { q: "黑箱入面輸入、輸出、箱內規則分別指咩？有咩限制？", hint: "輸入＝出生時間，輸出＝人生歷程／潛質，規則靠反推；限制係機制未透明，推論要驗證。" },
+      { q: "「偉大的假說」承認咗咩不足？讀者應抱咩態度？", hint: "承認相關性未證實；珍惜假說但唔迷信，等實證。" },
+    ],
+  },
+  {
+    id: "ch2", num: "第二章", title: "干支符號", pages: "p.30–47",
+    mainline: "符號—排盤—讀圖—留模糊：干支係把時間編成符號嘅模型，唔係神秘密碼。",
+    sections: [
+      { h: "干支符號模型", body: "干支係符號／模型，唔係事物本身；陰陽同性相配，形成六十甲子。用有限符號編碼時間，代價係簡化現實。十天干＋十二地支只配出六十組，因為陽干只配陽支、陰干只配陰支。" },
+      { h: "全息問題", body: "局部同整體有關聯，但一柱唔等於全盤。拼圖一塊有顏色線索，唔係全圖。" },
+      { h: "八字符號系統", body: "四柱係骨架，日干係主角，其餘干支係關係網；十神等概念由同日干嘅關係衍生。" },
+      { h: "如何排八字", body: "年柱以立春為界；月柱以節氣為界，月干由年干五虎遁推；日柱查曆法；時支兩小時一時辰，時干由日干五鼠遁推；子時跨夜要小心早子／夜子。" },
+      { h: "八字圖", body: "先畫圖睇五行分佈、生剋流向同位置，再睇局部。睇地圖先睇山川走向，再睇一條街。" },
+      { h: "干支關係", body: "關係先於標籤；同一干支喺唔同柱位、組合，作用可以唔同。" },
+      { h: "模糊集", body: "旺弱係程度問題，唔係非黑即白。模糊講邊界同程度，唔等於含糊亂講。" },
+      { h: "生命藍圖", body: "八字顯示潛質結構同傾向，唔係逐事發生嘅劇本。" },
+      { h: "十天干速記", body: "甲乙木、丙丁火、戊己土、庚辛金、壬癸水；單數陽、雙數陰。即甲陽木、乙陰木、丙陽火、丁陰火、戊陽土、己陰土、庚陽金、辛陰金、壬陽水、癸陰水。" },
+      { h: "十二地支速記", body: "子陽水、丑陰土、寅陽木、卯陰木、辰陽土、巳陰火、午陽火、未陰土、申陽金、酉陰金、戌陽土、亥陰水。" },
+    ],
+    pitfalls: ["年柱界線係立春，唔係農曆新年；月柱界線係節氣，唔係農曆初一。", "符號唔等於現實；全息線索唔等於一柱定全盤；藍圖唔等於劇本。"],
+    mnemonic: ["十干五對分陰陽，十二地支配成雙；", "立春分年節分月，五虎推月鼠推時；", "日干為主畫成圖，關係睇位莫貼籤；", "藍圖非劇本，模糊講程度。"],
+    selfTest: [
+      { q: "點解十干十二支只配出六十組，唔係一百二十組？", hint: "陰陽同性相配：陽干只配陽支、陰干只配陰支。" },
+      { q: "年柱、月柱分別以咩為界？", hint: "年柱立春，月柱節氣。" },
+      { q: "五虎遁、五鼠遁分別由邊個干推邊個干？", hint: "五虎遁由年干推月干；五鼠遁由日干推時干。" },
+      { q: "點解唔可以只睇一柱定全盤？", hint: "全息只係線索，局部唔等於整體。" },
+      { q: "模糊集點解釋旺同弱？", hint: "旺弱係程度同邊界問題，唔係非黑即白。" },
+      { q: "藍圖唔係劇本，點影響讀命態度？", hint: "只講潛質傾向，唔好逐事斷言。" },
+    ],
+  },
+  {
+    id: "ch3", num: "第三章", title: "結構分析（一）五行與強弱", pages: "p.48–77",
+    mainline: "主—令—藏—衰—強—用：先定日主，再用月支定季節大勢，計藏干同旺衰，判斷強弱，最後揀用神扶抑平衡。",
+    sections: [
+      { h: "日主", body: "日干係命主中心，其他干支睇同日主嘅生剋關係。" },
+      { h: "月支提綱", body: "月支係出生季節同全盤氣勢總開關，權重高過其他地支。月支係大氣候，其他係局部天氣。" },
+      { h: "五行四時用事", body: "五行隨季節有旺、相、休、囚、死；力量隨時而變，強弱先睇季節。春木旺，夏火旺，秋金旺，冬水旺，四季土旺；再按生剋推相、休、囚、死。" },
+      { h: "地支藏遁", body: "地支入面藏天干，計力量、通根、十神要拆藏干；地支似屋，藏干係屋入面嘅人。藏干：子癸；丑己癸辛；寅甲丙戊；卯乙；辰戊乙癸；巳丙戊庚；午丁己；未己丁乙；申庚壬戊；酉辛；戌戊辛丁；亥壬甲。首位多數係本氣，力量最大。" },
+      { h: "十天干旺衰", body: "十二長生描述力量階段，陽干順行、陰干逆行；臨官、帝旺係強點，死、絕係弱點，但要合全盤睇。" },
+      { h: "強弱判斷", body: "三看——得令（月支）、得地（根氣）、得勢（幫扶）；分程度，唔一刀切。" },
+      { h: "強弱圖解", body: "把五行力量畫圖／計數量，睇邊行過旺、邊行受制、生剋塞喺邊。相生：木生火、火生土、土生金、金生水、水生木。相剋：木剋土、土剋水、水剋火、火剋金、金剋木。" },
+      { h: "用神（扶抑）", body: "弱扶、強抑；從強、從弱等特殊結構要順勢。本章先講扶抑用神，調候、格局用神後章再講。" },
+    ],
+    pitfalls: ["身強唔等於命好，身弱唔等於命差；要睇平衡同用神有冇力。", "最旺五行未必係用神；用神係用嚟平衡。", "提綱係月支，唔係月干。", "十二長生「死」「墓」係力量階段名，唔係真死亡事件。", "從格唔好亂用；普通偏強偏弱用扶抑。"],
+    mnemonic: ["日主為心月為綱，四時旺衰定陰陽；", "地支藏干要拆睇，長生祿刃辨強弱；", "得令得地兼得勢，圖解數量莫估估；", "弱扶強抑揀用神，從強從弱順勢行。"],
+    selfTest: [
+      { q: "點解先定日主？", hint: "日干係中心，其他干支嘅意義由同佢嘅生剋關係定。" },
+      { q: "月支點解叫提綱？", hint: "佢定出生季節同全盤氣勢，權重最高。" },
+      { q: "春木日主同秋木日主強弱起點有咩唔同？", hint: "春木當令旺，秋金剋木、木休囚，起點弱好多。" },
+      { q: "寅、申、丑、未各藏邊啲干？", hint: "寅甲丙戊；申庚壬戊；丑己癸辛；未己丁乙。" },
+      { q: "強弱三看係咩？", hint: "得令、得地、得勢。" },
+      { q: "身強係咪一定要剋洩？幾時要順勢？", hint: "普通身強剋洩扶抑；一氣專旺／弱極從勢先順勢。" },
+      { q: "用神同最旺五行有咩分別？", hint: "用神用嚟平衡全盤，最旺嗰行可能正係忌神。" },
+    ],
+  },
+  {
+    id: "ch4", num: "第四章", title: "干支刑沖會合", pages: "p.78–94",
+    mainline: "合牽、沖撞、刑磨、會成勢；吉凶看用神。唔好見合就話好、見沖就話衰。",
+    sections: [
+      { h: "天干合沖", body: "五合分合化同合絆；條件足先真化，唔足只係互相牽制。相剋唔等於相沖。天干五合：甲己土、乙庚金、丙辛水、丁壬木、戊癸火。天干相沖：甲庚、乙辛、丙壬、丁癸；戊己無沖。丙庚、丁辛只論剋。" },
+      { h: "地支合沖", body: "六合相牽、六沖相撞；沖可以沖散、沖開庫、沖去忌神，唔必然壞。六合：子丑、寅亥、卯戌、辰酉、巳申、午未。六沖：子午、丑未、寅申、卯酉、辰戌、巳亥。" },
+      { h: "害和刑", body: "六害暗損、三刑摩擦糾結，通常輕過沖，唔好見刑就斷災。六害：子未、丑午、寅巳、卯辰、申亥、酉戌。三刑：寅巳申、丑戌未、子卯；自刑辰午酉亥重見。" },
+      { h: "會方與合局", body: "三會同季成方氣勢最純；三合生旺墓成局；半合力量打折。成局後強弱用神要重計。三會：寅卯辰木、巳午未火、申酉戌金、亥子丑水。三合：申子辰水、亥卯未木、寅午戌火、巳酉丑金。" },
+      { h: "應用", body: "先分喜忌，再睇真假、距離、旺衰，最後睇大運流年引動。貪合可以忘沖，合亦可解沖。判斷清單：喜忌？真假？距離？旺衰？引動？" },
+      { h: "案例", body: "把合沖刑會放返入強弱、用神、格局綜合判斷，唔好孤立斷吉凶。" },
+    ],
+    pitfalls: ["見合唔等於好、見沖唔等於衰，要睇幫唔幫用神、破唔破平衡。", "合化要條件足，唔足只係合絆牽制。", "丙庚、丁辛只論剋，唔論沖。", "成局之後要重計強弱同用神。"],
+    mnemonic: ["甲己土乙庚金，丙辛水丁壬木，戊癸火五合真；", "甲庚乙辛丙壬丁癸沖，戊己居中唔相沖。", "合牽沖撞刑磨損，吉凶先看用神門。"],
+    selfTest: [
+      { q: "甲己合點解唔一定化土？", hint: "合化要季節、力量等條件足，唔足只係合絆。" },
+      { q: "丙見庚點解論剋唔論沖？", hint: "天干沖只得甲庚、乙辛、丙壬、丁癸四對。" },
+      { q: "子午沖一定唔好嗎？", hint: "唔一定；沖去忌神、沖開庫可以係好事，睇喜忌。" },
+      { q: "三會同三合有咩分別？", hint: "三會同季成方氣勢最純；三合係生旺墓成局。" },
+      { q: "有合又有沖，點判斷優先？", hint: "睇喜忌、真假、距離、旺衰，貪合可以忘沖。" },
+      { q: "見三刑就斷災有咩問題？", hint: "刑係摩擦糾結，通常輕過沖，吉凶仍睇用神喜忌。" },
+    ],
+  },
+  {
+    id: "ch5", num: "第五章", title: "十干和調候", pages: "p.95–111",
+    mainline: "強弱扶抑，寒暖調候；先睇氣候，再談格局。命局唔只分強弱，仲分冷熱乾濕。",
+    sections: [
+      { h: "調候", body: "冬生多寒濕，夏生多燥熱；寒局喜火暖，燥局喜水潤，丙火、癸水常用。" },
+      { h: "十干心性", body: "甲大樹、乙花草、丙太陽、丁燈火、戊高山、己田園、庚刀劍、辛珠玉、壬江河、癸雨露。心性係傾向，唔係人格標籤。" },
+      { h: "調候用神", body: "寒暖燥濕計分係粗略教學工具，唔係精密量度；按日干＋月令揀，唔好一律套丙癸。" },
+      { h: "優先次序", body: "氣候極端調候先；氣候平和以扶抑為主；理想用神兼顧兩者。" },
+      { h: "生剋反常", body: "生剋要勢力相當先正常；太弱遇剋被摧毀，太強要用洩唔好硬剋；力量對比決定結果（反生反剋）。" },
+    ],
+    pitfalls: ["調候治寒熱乾濕，扶抑治強弱；可以同一個五行，亦可以衝突。", "寒濕唔等於身弱；寒係氣候，弱係力量。", "計分唔係真理，合沖改變力量後要重計。"],
+    mnemonic: ["冬寒要火夏燥水，丙暖癸潤最相宜；", "甲樹乙草丙太陽，丁燈戊山己田園，", "庚劍辛玉壬江河，癸似雨露潤心田。", "氣候極端調候先，平和扶抑定強弱。"],
+    selfTest: [
+      { q: "調候同扶抑分別治咩？", hint: "調候治寒暖燥濕，扶抑治強弱。" },
+      { q: "丙火、癸水點解常做調候用神？係咪人人啱？", hint: "丙暖、癸潤；但要按日干＋月令揀，唔係人人啱。" },
+      { q: "甲乙、丙丁、庚辛心性有咩分別？", hint: "甲大樹乙花草、丙太陽丁燈火、庚刀劍辛珠玉。" },
+      { q: "計分表有咩用同限制？", hint: "粗略估寒燥；唔係精密量度，合沖後要重計。" },
+      { q: "幾時調候優先，幾時扶抑優先？", hint: "氣候極端調候先；平和扶抑為主。" },
+      { q: "咩叫反生反剋？", hint: "力量太懸殊時生剋結果反常，太弱遇剋被摧毀。" },
+    ],
+  },
+  {
+    id: "ch6", num: "第六章", title: "結構分析（三）十神和格局", pages: "p.112–132",
+    mainline: "日干定十神，月令定格局，成敗看用神。",
+    sections: [
+      { h: "十神", body: "十神係關係角色，同一干支對唔同日干，十神可以唔同。以日干為我：生我異性正印、同性偏印；我生異性傷官、同性食神；剋我異性正官、同性七殺；我剋異性正財、同性偏財；同我異性劫財、同性比肩。角色：印靠山學歷、食傷才華輸出、官殺規矩壓力、財資源目標、比劫同伴競爭。例：甲木日干，庚金七殺、丙火食神、戊土偏財、壬水偏印、乙木劫財。" },
+      { h: "取格局", body: "以月令為綱，月支藏干透干定格，本氣優先，中氣餘氣次之；唔好數邊個十神最多。取格清單：定日干 → 標月支藏干 → 睇邊個透干（本氣優先）→ 定格 → 查成格／破格／救應 → 同強弱、調候、刑沖會合對照。" },
+      { h: "格局用神", body: "格局講主軸，扶抑講強弱，調候講寒暖；三者對照，衝突分主次。" },
+      { h: "命案比較", body: "同名格局高低可以差好遠，睇用神有力、清濁、配合、大運。" },
+      { h: "高低評判", body: "唔睇格局名氣，睇成格條件、用神清唔清、忌神破唔破格、氣勢順唔順。" },
+    ],
+    pitfalls: ["正偏唔等於好壞；正官唔一定好，七殺唔一定壞。", "入格只係有名，成格先有力量。", "格局、扶抑、調候係三個視角，唔好混成一個用神。"],
+    mnemonic: ["日干為我定十神，生印剋官我剋財，", "我生食傷同比劫，陰陽異同分正偏。", "月令提綱取格局，本氣透干先為格，", "成敗清濁看用神，格局強弱調候參。"],
+    selfTest: [
+      { q: "甲木日干，庚、丙、戊、壬、乙分別係咩十神？", hint: "七殺、食神、偏財、偏印、劫財。" },
+      { q: "點解同一干支十神會唔同？", hint: "十神係同日干嘅關係，日干唔同關係就唔同。" },
+      { q: "取格點解以月令為綱？", hint: "月令定季節氣勢，月支藏干透干反映主導力量。" },
+      { q: "三種用神有咩分別？", hint: "格局主軸、扶抑強弱、調候寒暖。" },
+      { q: "同名格局點解高低差好遠？", hint: "睇成格條件、用神清濁、配合同大運。" },
+    ],
+  },
+  {
+    id: "ch7", num: "第七章", title: "格局述要", pages: "p.133–159",
+    mainline: "吉順凶逆，祿劫另尋，成敗看救應。",
+    sections: [
+      { h: "八格和十格", body: "八格係官、殺、食、傷、正偏財、正偏印；加建祿、月劫成十格。格局睇全盤主導勢力，唔係月令機械對號。" },
+      { h: "順用逆用", body: "四吉神正官、正財、正印、食神宜順用，要生護；四凶神七殺、傷官、偏財、偏印宜逆用，要制化。吉神被傷破格，凶神得制成格。" },
+      { h: "建祿月劫", body: "比劫當令、身旺，要另尋財、官殺、食傷做用神；忌再見比劫印星幫身。" },
+      { h: "八格用神", body: "正官喜財生官、印護官，忌傷官破官、官殺混雜。七殺喜食制、印化、身旺任殺，忌財生殺無制。財格喜身旺、食傷生財、官護財，忌比劫奪財、身弱財旺。印格喜官殺生印、身弱得印，忌財破印、印太旺。食神喜財承接，忌偏印奪食、食神太多洩身。傷官喜配印、配財、傷盡，忌傷官見官無救。成敗清單：用神有力、相神配合、忌神受制、清濁分明、身格相配。" },
+    ],
+    pitfalls: ["吉神被傷會破格，凶神得制反而可以成格。", "建祿月劫唔好再用比劫印星幫身。", "格局唔係月令機械對號，要睇全盤主導勢力。"],
+    mnemonic: ["官喜財印忌傷破，殺喜食制印來化，", "財喜身旺食傷生，印喜官生忌財破，", "食喜財承忌梟奪，傷喜印制財疏導。", "建祿月劫身旺地，財官食傷另尋用。"],
+    selfTest: [
+      { q: "四吉神、四凶神各係邊四個？", hint: "吉：正官、正財、正印、食神。凶：七殺、傷官、偏財、偏印。" },
+      { q: "正官格見傷官點解破格？有咩救應？", hint: "傷官剋官；救應靠印制傷官、財通關等。" },
+      { q: "七殺點解制化得宜反成好格？", hint: "凶神逆用，食制印化後壓力變權威。" },
+      { q: "建祿月劫點解另尋用神？", hint: "比劫當令身已旺，要財官食傷疏導。" },
+      { q: "食神格點解忌偏印？", hint: "偏印剋食神，奪食破格。" },
+    ],
+  },
+  {
+    id: "ch8", num: "第八章", title: "結構分析（四）形象", pages: "p.160–183",
+    mainline: "一氣專旺、弱極從勢、並強分勢、普通綜合、神煞輔助。",
+    sections: [
+      { h: "專旺格", body: "一氣獨旺、氣勢純粹，喜順勢洩秀，忌硬剋破局。曲直木、炎上火、稼穡土、從革金、潤下水。" },
+      { h: "從旺格（從勢）", body: "本書指日主弱極無根無救、跟隨旺勢；有一根一救唔好亂入從，入錯喜忌全反。" },
+      { h: "強勢", body: "多股力量並強，要分主導、制衡、突破口；喜疏通調和，忌再加油。" },
+      { h: "普通形象", body: "大多數八字唔入特殊格，用強弱、調候、格局、刑沖會合綜合睇。" },
+      { h: "視角述要", body: "強弱、調候、格局、形象交叉驗證，唔好單一視角定生死。" },
+      { h: "用神分類", body: "先睇形象特殊，再睇調候急唔急，再扶抑，最後格局；分主用、輔用、相神、忌神、仇神、閒神。" },
+      { h: "神煞", body: "神煞係配菜，結構係主菜；配合用神先有力，唔可取代結構分析。" },
+    ],
+    pitfalls: ["身旺唔等於專旺；專旺係一氣成勢。", "強勢係多強並立，專旺係一強獨大。", "見桃花唔等於婚姻結論，見貴人唔等於富貴保證。"],
+    mnemonic: ["一氣獨旺專旺格，順勢洩秀忌硬剋；", "弱極無根從旺勢，印比救身最忌諱；", "多強並立名強勢，疏通調和分主次；", "普通八字莫套格，神煞只作輔助看。"],
+    selfTest: [
+      { q: "專旺同普通身旺有咩分別？", hint: "專旺一氣獨旺氣勢純粹；普通身旺仍用扶抑。" },
+      { q: "從旺成立要邊三個條件？", hint: "日主弱極、無根、無救，跟隨旺勢。" },
+      { q: "強勢第一步分清咩？", hint: "分主導、制衡同突破口。" },
+      { q: "特殊形象點解令喜忌反轉？", hint: "順勢而行，原本忌神變成喜用。" },
+      { q: "神煞放喺分析邊個位置？", hint: "最後輔助，唔取代結構。" },
+    ],
+  },
+  {
+    id: "ch9", num: "第九章", title: "動態分析 大運和流年", pages: "p.184–202",
+    mainline: "命係車，大運係路，流年係天氣；喜忌定方向，引動定應期。",
+    sections: [
+      { h: "排大運", body: "由月柱順逆排，一運十年。陽男陰女順行，陰男陽女逆行。起運數節氣，三日折一年、一日折四個月、一時辰折十日。排運清單：定年干陰陽＋性別 → 順逆 → 由月柱排十年一步 → 數節氣計起運 → 標年齡對流年。" },
+      { h: "歲運看法", body: "歲運要放返入原局，係用神幫扶、忌神添亂；刑沖會合引動邊柱邊十神，就睇嗰方面。" },
+      { h: "四柱運限", body: "年早年月青年、日中年、時晚年；係時間定位，唔好講死。" },
+      { h: "大運流年", body: "大運管十年大勢，流年管一年引動。好運遇壞年係小波折，壞運遇好年係喘息。干支分前後五年只作參考。" },
+      { h: "案例", body: "先定喜忌，再睇歲運五行同沖合邊柱。" },
+      { h: "干支強度", body: "干支同氣最強，干支相剋最弱；唔只睇五行名，仲睇干支配合。" },
+    ],
+    pitfalls: ["順逆睇年干＋性別，唔係日干。", "起運數節氣，唔係農曆月份。", "見流年財官唔等於好運，要睇原局喜忌。"],
+    mnemonic: ["陽男陰女順行運，陰男陽女逆行分；", "月柱起排十年步，三日一年定起運。", "大運十年定大勢，流年一年引應期。"],
+    selfTest: [
+      { q: "陽年女命、陰年女命順逆點分？", hint: "陽女逆行，陰女順行（陽男陰女順）。" },
+      { q: "起運點計？", hint: "數到節氣日數，三日折一年。" },
+      { q: "好大運遇壞流年點理解？", hint: "十年大勢好，一年小波折。" },
+      { q: "沖月柱同沖時柱有咩唔同？", hint: "引動唔同柱位宮位同人生階段。" },
+      { q: "點解見財官唔可即斷好運？", hint: "要睇財官係原局用神定忌神。" },
+    ],
+  },
+  {
+    id: "ch10", num: "第十章", title: "歲運深入", pages: "p.203–223",
+    mainline: "歲運入局，四鏡同照——強弱、調候、格局、刑沖。",
+    sections: [
+      { h: "強弱與歲運", body: "歲運加入後重計比例。身弱喜生扶，身旺喜剋洩；唔好只睇干支名。" },
+      { h: "調候與歲運", body: "歲運同時改變寒燥。寒局火運暖，燥局水運潤；強弱同調候一齊計。" },
+      { h: "格局與歲運", body: "歲運入用神相神成格，入忌神破格；睇有冇救應。" },
+      { h: "刑沖會合", body: "刑沖係觸發器，沖邊柱邊宮位應事；反吟伏吟、歲運並臨只講引動強，吉凶仍睇喜忌。全書流程：定原局喜忌 → 入大運流年 → 四鏡檢查 → 定應事柱位十神 → 分大勢引動主次。" },
+    ],
+    pitfalls: ["歲運吉凶係同原局喜忌嘅關係，唔係干支本身屬性。", "刑沖係觸發器，唔係判決書；沖忌神可以係好事。", "案例要先定規則再對照，唔好事後附會改規則。"],
+    mnemonic: ["原局定喜忌，歲運入局計；", "強弱看比例，調候看寒燥，", "格局看成破，刑沖看引動。"],
+    selfTest: [
+      { q: "身弱行印比運同財官運有咩唔同？", hint: "印比生扶身弱係喜；財官剋洩身弱多壓力。" },
+      { q: "寒局行火運點解要同時睇強弱？", hint: "火暖局同時改變五行比例，可能幫身或洩身。" },
+      { q: "正官格流年見傷官點判斷？", hint: "傷官破官，睇有冇印救應、力量對比。" },
+      { q: "沖日支同沖年支有咩唔同？", hint: "日支配偶宮中年，年支祖上早年，宮位唔同。" },
+      { q: "反吟伏吟點解唔自動等於壞事？", hint: "只講引動強，吉凶睇喜忌。" },
+    ],
+  },
+  {
+    id: "ch11", num: "第十一章", title: "走向實務（一）六親", pages: "p.224–241",
+    mainline: "星定人，宮定位，喜忌定順逆，歲運定應期。",
+    sections: [
+      { h: "六親推導", body: "傳統分法，用生剋推，唔好死背：生我印星父母輩；我剋財星，男命妻、父偏財；剋我官殺，女命夫、男命子女；我生食傷子女；同我比劫兄弟姐妹。男命：正財妻、偏財父、正印母、官殺子女、比劫兄弟姐妹。女命：正官夫、偏財父、正印母、食傷子女、比劫兄弟姐妹。" },
+      { h: "星宮", body: "年柱祖上父母宮、月柱父母兄弟宮、日支配偶宮、時柱子女宮。星宮相生關係親近，星宮沖剋多磨；星旺唔等於關係好，要睇用神忌神。" },
+      { h: "判斷次序", body: "分男女定星 → 找星位置旺衰 → 找宮位配合 → 睇喜忌沖合 → 歲運引動應期。" },
+    ],
+    pitfalls: ["六親數量唔好硬斷，十神多寡只係傾向。", "宮位被沖唔等於親人必有災，要睇喜忌救應。", "傳統分法有時代局限，現代關係靈活對應。", "男命財星睇妻，女命官星睇夫，唔好男女同一表。"],
+    mnemonic: ["生我印星父母輩，我剋財星妻父隨，", "剋我官殺夫子論，我生食傷子女歸，", "同我比劫兄弟妹。星宮同參定順逆。"],
+    selfTest: [
+      { q: "男女命配偶星分別係咩？", hint: "男命正財，女命正官。" },
+      { q: "父母、子女、兄弟星點推？", hint: "印父母、食傷（女）／官殺（男）子女、比劫兄弟。" },
+      { q: "星宮同參係咩？", hint: "十神星同柱位宮一齊睇。" },
+      { q: "忌神旺同用神旺判斷有咩唔同？", hint: "忌神旺牽制大，用神旺助力大。" },
+      { q: "點解數量唔可硬斷？", hint: "十神多寡只係傾向，唔係人數。" },
+    ],
+  },
+  {
+    id: "ch12", num: "第十二章", title: "走向實務（二）財官", pages: "p.242–266",
+    mainline: "食傷生財，財生官，官印護身，鏈通則達。",
+    sections: [
+      { h: "財官追求", body: "財係資源成果，官係地位責任；放喺社會網絡睇，唔係孤立標籤。" },
+      { h: "財星形態", body: "四問——身能任財？食傷生財？比劫奪財？財庫沖合？身弱財旺要印比幫身。" },
+      { h: "論官", body: "官要財生印護身能任，殺要食制印化，官殺混雜要去清，傷官見官要救應。" },
+      { h: "才華領域", body: "食傷才華、印學識、財官通道；食傷配印學術藝術，食傷生財商業技術，官印管理，殺印權威專業。唔好單一十神定職業。判斷次序：身能任？→ 財官星旺衰清濁 → 鏈條通唔通 → 破壞有冇救應 → 歲運引動邊環。" },
+    ],
+    pitfalls: ["財多唔等於富，官旺唔等於貴；身弱任不起反成壓力。", "才華唔等於成果，要財官承接先變現。", "財官視角同婚姻星宮視角唔同，唔好混講。"],
+    mnemonic: ["身旺任財食傷生，財生官來官護財；", "身弱財旺要印比，比劫奪財最忌諱。", "官清印護財來生，殺要食制印來化。"],
+    selfTest: [
+      { q: "身弱財旺點解唔等於富？", hint: "身任不起財，財變壓力，要印比幫身。" },
+      { q: "財官鏈邊度斷有咩問題？", hint: "比劫奪財、傷官破官、官殺混雜等塞點。" },
+      { q: "正官格同七殺格成格有咩唔同？", hint: "官順用財生印護；殺逆用食制印化。" },
+      { q: "才華領域點推？", hint: "睇食傷、印、財官點接駁成通道。" },
+      { q: "財官同婚姻判斷視角有咩唔同？", hint: "財官睇資源地位鏈；婚姻睇星宮同參。" },
+    ],
+  },
+  {
+    id: "ch13", num: "第十三章", title: "人生面面觀", pages: "p.267–295",
+    mainline: "結構定底盤，歲運定應期，圖解定流程，實務分四面。",
+    sections: [
+      { h: "個性", body: "日干＋十神配置＋寒燥綜合，唔好單一日干貼標籤。印重思考、食傷表達、官殺規矩壓力、財現實目標、比劫自主競爭。" },
+      { h: "事業", body: "格局＋十神網絡推；印食傷學術、官殺印管理權威、財官經營仕途；歲運環境會改變表現。" },
+      { h: "婚姻", body: "星宮同參，見沖唔好即斷離婚，要睇救應同歲運引動。" },
+      { h: "健康", body: "五行失衡只講先天傾向，唔代替醫學診斷；有問題睇醫生。" },
+    ],
+    pitfalls: ["個性唔好只睇日干，要睇十神配置。", "婚姻見沖唔好即斷離婚，要睇救應。", "健康五行只講傾向，唔代替醫學。"],
+    mnemonic: ["排盤標神計強弱，調候格局形象參，", "用神忌神先定好，歲運入局定應期。"],
+    selfTest: [
+      { q: "個性點解唔可只睇日干？", hint: "要加十神配置同寒燥。" },
+      { q: "事業點由十神網絡推？", hint: "睇格局同食傷、印、財官點接駁。" },
+      { q: "婚姻沖宮點睇救應？", hint: "睇合解沖、用神喜忌、歲運引動。" },
+      { q: "健康判斷有咩界限？", hint: "只講傾向，唔代替醫學診斷。" },
+    ],
+  },
+  {
+    id: "appendix", num: "附錄", title: "圖解流程", pages: "p.296–302",
+    mainline: "排盤符號 → 強弱調候 → 格局形象 → 定用神忌神 → 大運流年四鏡 → 六親財官個性事業婚姻健康。",
+    sections: [
+      { h: "圖解流程（八步）", body: "1 排盤核對節氣大運 → 2 標十神藏干 → 3 查刑沖會合 → 4 強弱三看（得令得地得勢）→ 5 調候寒燥 → 6 格局形象 → 7 定用神忌神 → 8 歲運四鏡入局，實務對應，結論分傾向、應期、救應、不確定。去「練習」頁嘅工作表逐命填寫。" },
+      { h: "全書主線一頁記晒", body: "1 根體法　2 符號排盤　3 強弱三看　4 合牽沖撞刑磨會成勢　5 強弱扶抑寒暖調候　6 日干十神月令格局　7 吉順凶逆成敗救應　8 專旺從勢並強普通　9 命車運路年天氣　10 歲運四鏡　11 星宮同參　12 財官鏈通　13 結構底盤歲運應期。" },
+    ],
+    pitfalls: ["結論要分傾向、應期、救應、不確定，唔好一句斷死。", "先定規則再對照案例，唔好事後附會。"],
+    mnemonic: ["排盤標神計強弱，調候格局形象參，", "用神忌神先定好，歲運入局定應期。"],
+    selfTest: [
+      { q: "圖解流程八步係咩？", hint: "排盤→標神藏干→刑沖→強弱→調候→格局形象→用神→歲運實務。" },
+      { q: "全書一句流程係咩？", hint: "排盤符號→強弱調候→格局形象→定用神忌神→大運流年四鏡→實務。" },
+    ],
+  },
+];
+
+// ---- 零基礎詳細講解（易明版）：與詳細圖文版筆記同步 ----
+const BEGINNER = {
+  "ch1": [
+    {
+      "h": "先講人話：呢章其實講咩？",
+      "body": "八字唔係一開始就教你批命，而係先問：點解出生時間可以同人生有關？作者嘅答案係「天人合一」——人唔係同天地分開，出生嗰一刻嘅時空，就好似影低咗一張相，記錄咗你先天嘅結構。之後成世人點行，就係「運」慢慢展開。記住三個字就夠：根（憑咩成立）、體（研究命同運）、法（點研究）。"
+    },
+    {
+      "h": "用生活比喻記",
+      "body": "命＝你部車嘅型號同性能，出廠嗰陣已經定咗大方向；運＝你之後行嘅路，有高速、有山路、有塞車。同一部車，行唔同路表現可以好唔同。所以唔好見一時唔順就話成個命差，亦唔好見一時順就以為永遠順。"
+    },
+    {
+      "h": "咩叫黑箱？",
+      "body": "輸入係出生時間，輸出係人生經歷，中間點運作我哋睇唔晒，呢個就係黑箱。命理學做嘅嘢，係收集好多「輸入—輸出」例子，試下反推入面嘅規則。作者好老實：呢個係一個可以檢驗嘅假說，唔係已經證明晒嘅科學定律。學嘅時候記住：相關唔等於因果，唔好講到百分百肯定。"
+    },
+    {
+      "h": "陰陽五行係咩？",
+      "body": "陰陽唔係好同壞，係兩面互相依存，好似日同夜、熱同凍，重點係比例同轉化。五行木火土金水亦唔係五嚿真物質，係五種性質：木向上生長、火向上發熱、土承載包容、金收斂堅硬、水向下流動。之後所有分析，都係睇呢五種力量點互相生、互相剋、平唔平衡。"
+    },
+    {
+      "h": "小練習（連答案）",
+      "body": "問：一個人今年事業唔順，係咪代表佢個命差？答：唔係。可能係運（路況）暫時差，命（車）本身未必差，要命運合睇。"
+    }
+  ],
+  "ch2": [
+    {
+      "h": "先講人話：八字即係咩？",
+      "body": "八字就係用八個字記錄出生時間：年、月、日、時，每柱一個天干加一個地支，四柱共八個字，所以叫八字。例如「甲子年、丙寅月、戊辰日、庚申時」，日干戊就係你自己（日主），成盤都圍住佢睇。"
+    },
+    {
+      "h": "天干地支點記最快？",
+      "body": "天干十個：甲乙丙丁戊己庚辛壬癸，兩兩一對五行，單數陽、雙數陰——甲乙木、丙丁火、戊己土、庚辛金、壬癸水。地支十二個：子丑寅卯辰巳午未申酉戌亥，就係十二生肖嗰十二個。干支陰陽要同性先配到，所以只配出六十組，叫六十甲子，循環使用。"
+    },
+    {
+      "h": "排盤四步，唔好撈亂界線",
+      "body": "第一，年柱以立春分界，唔係農曆新年，立春前出世仲係上一年干支。第二，月柱以節氣分界，唔係農曆初一；月干用「五虎遁」由年干推。第三，日柱查萬年曆，冇捷徑，唔好自己估。第四，時支兩小時一個時辰，時干用「五鼠遁」由日干推。初學唔使背晒推法，知道有呢套規則、識用排盤工具核對就夠。"
+    },
+    {
+      "h": "點解話係符號，唔係密碼？",
+      "body": "干支係一套編碼系統，好似地圖上面嘅符號：地圖唔係真嘅山河，但可以幫你睇走向。同一干支放喺唔同位置、唔同組合，作用可以唔同，所以唔可以見到一個字就貼標籤話好定壞。"
+    },
+    {
+      "h": "小練習（連答案）",
+      "body": "問：2026年2月立春之前出世，年柱用邊年？答：用立春之前嗰年嘅干支，因為年柱界線係立春，唔係正月初一。"
+    }
+  ],
+  "ch3": [
+    {
+      "h": "先講人話：強弱即係咩？",
+      "body": "強弱即係睇日主（你自己）喺成盤入面夠唔夠力量。好似打波睇一個球員：有冇主場之利（得令）、有冇根基（得地）、有冇隊友幫手（得勢）。身強唔等於命好，身弱唔等於命差，重點係平唔平衡，同埋幫你平衡嗰個「用神」有冇力。"
+    },
+    {
+      "h": "月支點解最重要？",
+      "body": "月支係你出世嗰個月嘅季節，叫「提綱」，好似大氣候。春天木旺、夏天火旺、秋天金旺、冬天水旺。一個木日主春天出世，先天已經有主場優勢；秋天出世，金旺剋木，起點就吃力啲。所以判斷強弱，第一眼先睇月支幫唔幫日主。"
+    },
+    {
+      "h": "地支藏干係咩？",
+      "body": "地支好似一間屋，入面住咗人，嗰啲人就係藏干。例如寅入面藏甲、丙、戊，甲係本氣力量最大。計力量嗰陣唔可以只睇地支表面，要拆開藏干先準。初學先記四個：子藏癸、卯藏乙、酉藏辛、午藏丁己，其餘慢慢查表。"
+    },
+    {
+      "h": "強弱三看，逐步嚟",
+      "body": "第一看得令：月支係咪日主嘅五行或者生扶日主。第二看得地：地支藏干有冇同日主一樣嘅五行做根。第三看得勢：天干地支入面幫日主嘅多，定剋洩日主嘅多。三樣加埋先分強弱，而且係程度問題，唔係非黑即白。"
+    },
+    {
+      "h": "用神係咩？",
+      "body": "用神即係用嚟平衡成盤嘅五行。身弱就扶：用印星生你、比劫幫你。身強就抑：用財官食傷去洩去剋。記住用神唔係最旺嗰行，而係最需要嗰行，好似病人需要嘅藥，唔係最多嗰種食物。"
+    },
+    {
+      "h": "小練習（連答案）",
+      "body": "問：甲木日主，月支係卯（木），強定弱起點？答：卯係木，春木當令，得令又有根，起點偏強，之後再睇其他干支幫定剋先定案。"
+    }
+  ],
+  "ch4": [
+    {
+      "h": "先講人話：合沖刑會係咩？",
+      "body": "干支之間會互相拉扯：合係牽手黏埋、沖係正面相撞、刑係摩擦糾結、會係幾個一齊組成一股勢。最重要一句：見合唔一定好，見沖唔一定衰，要睇佢幫唔幫用神、破唔破平衡。"
+    },
+    {
+      "h": "天干五合點理解？",
+      "body": "甲己、乙庚、丙辛、丁壬、戊癸，五對天干會互相吸引。條件齊全可以化成另一五行，條件唔夠就只係互相牽制住，兩個都發揮唔到全力，好似兩個人拉住對方。初學見合，先當「牽制」理解，唔好下下講化。"
+    },
+    {
+      "h": "地支六沖唔好驚",
+      "body": "子午、丑未、寅申、卯酉、辰戌、巳亥，六對相沖。沖可以沖散好嘢，亦可以沖開倉庫、沖走忌神。好似拆樓：拆危樓係好事，拆自己間屋就唔好。所以先分清沖走嘅係用神定忌神，先講吉凶。"
+    },
+    {
+      "h": "三合三會係組隊",
+      "body": "三會係同季節三個地支組隊，例如寅卯辰係春天木方，勢最純。三合係生、旺、墓三個組隊，例如申子辰合成水局。組隊成功，嗰行力量大增，成盤強弱要用新力量重計，唔可以照舊。"
+    },
+    {
+      "h": "判斷四問",
+      "body": "每次見合沖刑會，問四條問題：一，涉及用神定忌神？二，真合真沖定力量唔夠？三，位置近唔近、隔唔隔柱？四，大運流年有冇引動？答完先落結論。"
+    },
+    {
+      "h": "小練習（連答案）",
+      "body": "問：丙火見庚金，係沖定剋？答：係剋。相沖只有甲庚、乙辛、丙壬、丁癸四對，戊己無沖，唔好見剋就講沖。"
+    }
+  ],
+  "ch5": [
+    {
+      "h": "先講人話：調候即係咩？",
+      "body": "除咗強弱，命局仲有冷熱乾濕。冬天出世多寒濕，好似一間冇暖氣嘅屋，需要火嚟暖；夏天出世多燥熱，需要水嚟潤。調候就係幫成盤調校氣候，寒局喜火、燥局喜水，丙火（太陽）同癸水（雨露）最常用。"
+    },
+    {
+      "h": "調候同扶抑有咩唔同？",
+      "body": "扶抑治強弱，調候治寒熱，係兩把唔同嘅尺。一個人可以身強但寒濕，亦可以身弱但燥熱。氣候好極端嗰陣調候優先，氣候平和就以扶抑為主，最好嘅用神係兩樣兼顧。"
+    },
+    {
+      "h": "十干心性點記？",
+      "body": "用物象記最入腦：甲大樹直率向上、乙花草柔軟適應、丙太陽熱情外放、丁燈火細膩專注、戊高山穩重、己田園包容、庚刀劍果斷、辛珠玉精緻、壬江河奔放、癸雨露滋潤。呢啲係傾向，唔係人格標籤，唔好見甲木就斷定一個人性格。"
+    },
+    {
+      "h": "計分表點用？",
+      "body": "書入面寒暖燥濕計分係教學工具，幫你粗略分暖燥、中和、寒濕，唔係精密量度。合沖改變力量之後要重計，唔好迷信分數。"
+    },
+    {
+      "h": "小練習（連答案）",
+      "body": "問：冬月出世、成盤水多冇火，最先諗咩？答：先諗調候，要火暖局；再睇強弱扶抑，唔好一嚟就講格局高低。"
+    }
+  ],
+  "ch6": [
+    {
+      "h": "先講人話：十神即係咩？",
+      "body": "十神係其他干支同你（日干）嘅關係角色，唔係十個神仙。生你嘅叫印、你生嘅叫食傷、剋你嘅叫官殺、你剋嘅叫財、同你一樣嘅叫比劫。每類再分正偏，就係十神。同一干支，對唔同日干可以係完全唔同十神。"
+    },
+    {
+      "h": "用甲木做例子，逐步推",
+      "body": "甲木日干：壬癸水生木，係印（壬偏印、癸正印）；丙丁火係木生火，係食傷（丙食神、丁傷官）；庚辛金剋木，係官殺（庚七殺、辛正官）；戊己土係木剋土，係財（戊偏財、己正財）；甲乙木同我，係比劫（甲比肩、乙劫財）。記法：先分五行關係，再分陰陽同異定正偏。"
+    },
+    {
+      "h": "十神角色一覽",
+      "body": "印＝靠山、學歷、保護；食傷＝才華、表達、輸出；官殺＝規矩、壓力、地位；財＝資源、目標、現實成果；比劫＝同伴、競爭、自主。正偏唔等於好壞，正官可以係壓力，七殺制化得宜可以係權柄。"
+    },
+    {
+      "h": "格局即係咩？",
+      "body": "格局係成盤嘅主軸，好似一間公司嘅主要業務。取格以月令為綱：睇月支藏干邊個透出天干，本氣優先，嗰個十神就係格局。唔好數邊個十神最多就定格。入格只係有名，成格先有力量，要睇用神有冇力、忌神有冇破格。"
+    },
+    {
+      "h": "三種用神唔好撈亂",
+      "body": "扶抑用神治強弱、調候用神治寒熱、格局用神護主軸，係三個視角，可以係同一五行，亦可以唔同。分析嗰陣分開講，衝突嗰陣分主次。"
+    },
+    {
+      "h": "小練習（連答案）",
+      "body": "問：戊土日干見甲木，甲係咩十神？答：木剋土，甲陽木剋戊陽土，同性相剋，係七殺。"
+    }
+  ],
+  "ch7": [
+    {
+      "h": "先講人話：順用逆用係咩？",
+      "body": "四吉神（正官、正財、正印、食神）性格溫和，要順住佢、生護佢；四凶神（七殺、傷官、偏財、偏印）性格強烈，要制住佢、化掉佢，先用得。好似好馬要養、烈馬要馴，方法唔同。"
+    },
+    {
+      "h": "逐格記一句",
+      "body": "正官喜財生印護，忌傷官嚟破；七殺喜食神制、印星化，忌財再生殺；財格喜身旺同食傷生財，忌比劫奪財；印格喜官殺生印，忌財破印；食神喜財嚟承接才華，忌偏印奪食；傷官喜配印或配財，忌見官冇救應。"
+    },
+    {
+      "h": "建祿月劫點解特別？",
+      "body": "呢兩格係比劫當令、自己已經好旺，好似屋企已經好多人，唔好再加人，要另尋財、官、食傷做出口同目標。忌再見比劫印星幫身，越幫越塞。"
+    },
+    {
+      "h": "成敗點睇？",
+      "body": "五樣嘢：用神有冇力、相神配唔配合、忌神有冇受制、清唔清（唔好官殺混雜）、身同格配唔配。救應即係破格嗰陣有冇嘢嚟補救，例如傷官破官，有印制傷就救得返。"
+    },
+    {
+      "h": "小練習（連答案）",
+      "body": "問：正官格流年見傷官，點判斷？答：傷官破官係破格引動，再睇原局有冇印制傷、財化傷嘅救應，有救應就減輕，冇就嗰年官運受阻。"
+    }
+  ],
+  "ch8": [
+    {
+      "h": "先講人話：形象即係咩？",
+      "body": "形象係成盤嘅大分類，先分清屬於邊類，先知用神方向。普通盤用扶抑；一氣專旺要順勢；弱極從勢要跟大隊；幾股力量並強要疏通。分錯類，喜忌可以完全相反，所以呢章好重要。"
+    },
+    {
+      "h": "專旺同從勢點分？",
+      "body": "專旺係自己嗰行一氣獨大，例如成盤木，曲直格，喜順勢洩秀，忌硬剋。從勢係日主弱到冇根冇救，唯有跟隨最旺嗰勢。有一條根、一個救星，都唔好亂入從格，入錯就全盤喜忌調轉。"
+    },
+    {
+      "h": "大多數人係普通形象",
+      "body": "唔好下下搵特殊格。大多數八字係普通形象，用強弱、調候、格局、刑沖會合綜合睇就得。神煞（桃花、驛馬嗰類）只係輔助線索，唔可以取代結構判斷。"
+    },
+    {
+      "h": "用神次序",
+      "body": "先睇形象特殊唔特殊，再睇調候急唔急，再扶抑，最後格局。分清主用、輔用、相神、忌神，唔好乜都叫用神。"
+    },
+    {
+      "h": "小練習（連答案）",
+      "body": "問：日主好弱，但地支有一個根，入唔入從格？答：唔好入。有根有救就用扶抑幫身，亂入從格會喜忌全反。"
+    }
+  ],
+  "ch9": [
+    {
+      "h": "先講人話：大運流年係咩？",
+      "body": "命係車，大運係十年一段嘅路，流年係嗰一年嘅天氣。大運管大勢，流年管引動。好大運遇壞流年，只係小波折；壞大運遇好流年，係喘息機會，唔會完全改命。"
+    },
+    {
+      "h": "排大運兩條規則",
+      "body": "第一順逆：陽年男、陰年女順行；陰年男、陽年女逆行，由月柱開始排，一步十年。第二起運：數出生到下一個（或上一個）節氣嘅日數，三日折一年、一日折四個月。例子：順行，出生後九日到節氣，九除三等於三歲起運。"
+    },
+    {
+      "h": "歲運點睇先唔會錯？",
+      "body": "先定原局喜忌，再睇大運流年係用神定忌神，最後睇刑沖會合引動邊一柱。見流年有財官唔等於好運，身弱忌財官嗰陣反而係壓力；見傷官七殺亦唔等於衰運，係用神嗰陣可以係機會。"
+    },
+    {
+      "h": "四柱運限",
+      "body": "年柱睇早年同祖上、月柱睇青年同父母事業起步、日柱睇中年同自己配偶、時柱睇晚年同子女。歲運沖邊柱，邊個範圍應事，呢個係定位工具，唔好講死。"
+    },
+    {
+      "h": "小練習（連答案）",
+      "body": "問：陰年出世嘅女命，大運順行定逆行？答：陰女順行。記口訣：陽男陰女順，陰男陽女逆。"
+    }
+  ],
+  "ch10": [
+    {
+      "h": "先講人話：四鏡即係咩？",
+      "body": "睇大運流年唔好只貼吉凶標籤，要用四面鏡照：強弱鏡睇力量比例點變、調候鏡睇寒燥點變、格局鏡睇成格定破格、刑沖鏡睇引動邊柱。四面一齊睇，結論先穩。"
+    },
+    {
+      "h": "逐步示範",
+      "body": "第一步定原局：強弱、寒燥、格局、用神忌神。第二步入歲運：大運流年五行係喜定忌。第三步四鏡檢查。第四步定應事範圍：柱位加十神。第五步分主次：大運大勢、流年引動、神煞輔助，唔好倒置。"
+    },
+    {
+      "h": "刑沖係觸發器",
+      "body": "沖忌神可以係好事，合用神可以係牽制。反吟伏吟、歲運並臨只係引動強，唔自動等於災，仲要睇喜忌同救應。案例要先定規則再對照，唔好見結果先改規則，嗰啲叫事後附會。"
+    },
+    {
+      "h": "小練習（連答案）",
+      "body": "問：身弱命行印比大運，強弱鏡點睇？答：印比生扶日主，身弱得幫，係助力；如果行財官運就剋洩身弱，係壓力。"
+    }
+  ],
+  "ch11": [
+    {
+      "h": "先講人話：星宮同參係咩？",
+      "body": "六親判斷睇兩樣嘢：星（十神代表邊個親人）同宮（四柱位置代表關係位置）。星定人、宮定位、喜忌定順逆、歲運定應期。兩樣一齊睇，先準。"
+    },
+    {
+      "h": "六親點推，唔好死背",
+      "body": "用生剋推：生我嘅印係父母輩，我生嘅食傷係子女，同我嘅比劫係兄弟姐妹。男命我剋嘅財係妻、偏財係父；女命剋我嘅官係夫。分清男女命，唔好用同一張表。傳統分法有時代背景，現代關係要靈活對應。"
+    },
+    {
+      "h": "宮位點記？",
+      "body": "年柱祖上父母宮、月柱父母兄弟宮、日支配偶宮、時柱子女宮。星入啱宮、星宮相生，關係親近；星宮沖剋，關係多磨。星旺唔等於關係好，忌神旺反而牽制大。"
+    },
+    {
+      "h": "數量唔好硬斷",
+      "body": "十神多寡只係傾向，唔等於親人真實數目，更加唔好硬斷子女數目。宮位被沖亦唔等於親人必有災，要睇喜忌救應。"
+    },
+    {
+      "h": "小練習（連答案）",
+      "body": "問：女命配偶星同配偶宮分別係咩？答：正官係夫星，日支係配偶宮，兩個一齊睇。"
+    }
+  ],
+  "ch12": [
+    {
+      "h": "先講人話：財官網絡係咩？",
+      "body": "財唔係淨係錢，係資源同成果；官唔係淨係做官，係地位、規矩同責任。成條鏈係：食傷（才華）生財（成果），財生官（地位），官印護身。鏈通先達，邊度塞住邊度出問題。"
+    },
+    {
+      "h": "財多點解唔等於富？",
+      "body": "身弱財旺，好似細路拎住一大袋錢，拎唔起反而係負擔，要印比幫身先任得起財。官旺身弱同理，係壓力唔係貴氣。要先問：身能任財官嗎？"
+    },
+    {
+      "h": "才華點變成果？",
+      "body": "食傷係才華輸出，印係學識修養，財官係通道。食傷配印傾向學術藝術，食傷生財傾向商業技術，官印相生傾向管理，殺印相生傾向權威專業。唔好用單一十神定職業，要睇成個網絡。"
+    },
+    {
+      "h": "判斷五步",
+      "body": "身能任？財官星旺衰清濁？鏈條通唔通？破壞有冇救應（比劫奪財、傷官破官）？歲運引動邊一環？"
+    },
+    {
+      "h": "小練習（連答案）",
+      "body": "問：食傷好旺但冇財官承接，會點？答：才華有輸出但難變成果地位，要等歲運入財官先有通道。"
+    }
+  ],
+  "ch13": [
+    {
+      "h": "先講人話：四面點用？",
+      "body": "前面學嘅結構加歲運方法，用喺個性、事業、婚姻、健康四面。結構定底盤、歲運定應期、圖解定流程、實務分四面。"
+    },
+    {
+      "h": "個性事業點睇？",
+      "body": "個性唔好只睇日干，要睇十神配置：印重思考、食傷表達、官殺規矩、財現實、比劫自主。事業睇格局加十神網絡，再加歲運環境，同一格局唔同環境表現可以差好遠。"
+    },
+    {
+      "h": "婚姻健康要小心",
+      "body": "婚姻返去星宮同參，見沖唔好即斷離婚，要睇救應同歲運。健康五行只講先天傾向，木肝火心土脾金肺水腎，唔代替醫學診斷，有問題睇醫生，唔好用命理診病斷壽。"
+    },
+    {
+      "h": "附錄流程點用？",
+      "body": "八步：排四柱大運、標十神藏干、強弱圖解、寒暖燥濕、格局形象、定用神忌神、入歲運、實務對應。圖解表似飛行員檢查清單，逐項核對先判斷，唔好機械計分，結論分傾向、應期、救應、唔確定處，唔好講死。"
+    },
+    {
+      "h": "小練習（連答案）",
+      "body": "問：點避免案例事後附會？答：先按流程定規則同結論，再對照結果，唔好見結果先改規則。"
+    }
+  ],
+  "appendix": [
+    {
+      "h": "先講人話：附錄流程點用？",
+      "body": "附錄唔係新理論，係一張檢查清單，好似飛行員起飛前逐項核對。睇任何一個命盤，都順住八步行：排四柱大運、標十神藏干、強弱圖解、寒暖燥濕、格局形象、定用神忌神、入歲運、實務對應。逐項核對先判斷，唔好一見一個字就落結論。"
+    },
+    {
+      "h": "逐步嚟，唔好跳步",
+      "body": "第一步排盤核對節氣同大運順逆起運；第二步標十神、拆藏干；第三步查刑沖會合；第四步強弱三看（得令、得地、得勢）；第五步睇調候寒燥；第六步睇格局形象；第七步定用神忌神；第八步歲運四鏡入局，再對應六親、財官、個性、事業、婚姻、健康。"
+    },
+    {
+      "h": "結論點寫先穩？",
+      "body": "結論分四格寫：傾向（結構顯示咩）、應期（歲運幾時引動）、救應（有冇力量補救）、不確定（邊度未肯定）。唔好機械計分，唔好一句斷死。先按流程定規則同結論，再對照結果，唔好見結果先改規則，嗰啲叫事後附會。"
+    },
+    {
+      "h": "小練習（連答案）",
+      "body": "問：點避免案例事後附會？答：先按八步流程定規則同結論，再對照結果，唔好見結果先改規則。練習嗰陣去「練習」頁嘅工作表逐命填寫。"
+    }
+  ]
+};
+
+const BEGINNER_GLOSSARY = [
+  {
+    "term": "日主／日干",
+    "def": "八字入面代表你自己嘅天干，成盤圍住佢睇"
+  },
+  {
+    "term": "月令／提綱",
+    "def": "月支，出生季節，定全盤氣勢同格局"
+  },
+  {
+    "term": "藏干",
+    "def": "地支入面藏住嘅天干，計力量要拆開睇"
+  },
+  {
+    "term": "十神",
+    "def": "其他干支同日主嘅關係角色：印、食傷、官殺、財、比劫再分正偏"
+  },
+  {
+    "term": "格局",
+    "def": "成盤主軸，由月令取格"
+  },
+  {
+    "term": "用神／忌神",
+    "def": "用嚟平衡成盤嘅五行／令失衡加重嘅五行"
+  },
+  {
+    "term": "調候",
+    "def": "調校命局寒暖燥濕"
+  },
+  {
+    "term": "刑沖會合",
+    "def": "干支之間合、沖、刑、會嘅互動"
+  },
+  {
+    "term": "大運／流年",
+    "def": "十年一段嘅運／每一年嘅運"
+  },
+  {
+    "term": "星宮",
+    "def": "十神星代表親人，四柱宮位代表關係位置"
+  },
+  {
+    "term": "救應",
+    "def": "破格或受沖嗰陣，嚟補救嘅力量"
+  },
+  {
+    "term": "應期",
+    "def": "歲運引動、事情容易發生嘅時間"
+  }
+];
+
+// ---- 干支基礎資料 ----
+const STEMS = [
+  { name: "甲", element: "木", yin: false, image: "大樹" },
+  { name: "乙", element: "木", yin: true, image: "花草" },
+  { name: "丙", element: "火", yin: false, image: "太陽" },
+  { name: "丁", element: "火", yin: true, image: "燈火" },
+  { name: "戊", element: "土", yin: false, image: "高山" },
+  { name: "己", element: "土", yin: true, image: "田園" },
+  { name: "庚", element: "金", yin: false, image: "刀劍" },
+  { name: "辛", element: "金", yin: true, image: "珠玉" },
+  { name: "壬", element: "水", yin: false, image: "江河" },
+  { name: "癸", element: "水", yin: true, image: "雨露" },
+];
+
+const BRANCHES = [
+  { name: "子", element: "水", yin: false, hidden: ["癸"] },
+  { name: "丑", element: "土", yin: true, hidden: ["己", "癸", "辛"] },
+  { name: "寅", element: "木", yin: false, hidden: ["甲", "丙", "戊"] },
+  { name: "卯", element: "木", yin: true, hidden: ["乙"] },
+  { name: "辰", element: "土", yin: false, hidden: ["戊", "乙", "癸"] },
+  { name: "巳", element: "火", yin: true, hidden: ["丙", "戊", "庚"] },
+  { name: "午", element: "火", yin: false, hidden: ["丁", "己"] },
+  { name: "未", element: "土", yin: true, hidden: ["己", "丁", "乙"] },
+  { name: "申", element: "金", yin: false, hidden: ["庚", "壬", "戊"] },
+  { name: "酉", element: "金", yin: true, hidden: ["辛"] },
+  { name: "戌", element: "土", yin: false, hidden: ["戊", "辛", "丁"] },
+  { name: "亥", element: "水", yin: true, hidden: ["壬", "甲"] },
+];
+
+const ELEMENTS = ["木", "火", "土", "金", "水"];
+const ELEMENT_COLOR = {
+  木: "#4a7c59", 火: "#c0392b", 土: "#a97b2f", 金: "#7d7f85", 水: "#3a5a8c",
+};
+
+/** 以日干為我，推另一天干嘅十神。 */
+function tenGod(dayStem, otherStem) {
+  const day = STEMS.find((s) => s.name === dayStem);
+  const other = STEMS.find((s) => s.name === otherStem);
+  if (!day || !other) return "—";
+  const di = ELEMENTS.indexOf(day.element);
+  const oi = ELEMENTS.indexOf(other.element);
+  const sameYin = day.yin === other.yin;
+  const rel = (oi - di + 5) % 5;
+  if (rel === 0) return sameYin ? "比肩" : "劫財";
+  if (rel === 1) return sameYin ? "食神" : "傷官"; // 我生
+  if (rel === 2) return sameYin ? "偏財" : "正財"; // 我剋
+  if (rel === 3) return sameYin ? "七殺" : "正官"; // 剋我
+  return sameYin ? "偏印" : "正印"; // 生我
+}
+
+function relationText(dayStem, otherStem) {
+  const day = STEMS.find((s) => s.name === dayStem);
+  const other = STEMS.find((s) => s.name === otherStem);
+  if (!day || !other) return "";
+  const di = ELEMENTS.indexOf(day.element);
+  const oi = ELEMENTS.indexOf(other.element);
+  const rel = (oi - di + 5) % 5;
+  const yinText = day.yin === other.yin ? "同陰陽（同性）" : "異陰陽（異性）";
+  const base = [
+    `同我（${day.element}同${other.element}）`,
+    `我生（${day.element}生${other.element}）`,
+    `我剋（${day.element}剋${other.element}）`,
+    `剋我（${other.element}剋${day.element}）`,
+    `生我（${other.element}生${day.element}）`,
+  ][rel] ?? "";
+  return `${base}，${yinText}`;
+}
+
+// ---- 閃卡 ----
+const FLASHCARDS = [
+  { id: "f01", chapter: "第一章", front: "命同運點分？", back: "命係車（出生結構／底盤），運係路況（隨時間展開嘅階段變化），要合睇。" },
+  { id: "f02", chapter: "第一章", front: "黑箱理論三件套？", back: "輸入＝出生時間，輸出＝人生歷程／潛質，箱內規則靠大量對應反推，推論要驗證。" },
+  { id: "f03", chapter: "第二章", front: "年柱、月柱以咩為界？", back: "年柱以立春為界（唔係農曆新年）；月柱以節氣為界（唔係農曆初一）。" },
+  { id: "f04", chapter: "第二章", front: "五虎遁、五鼠遁？", back: "五虎遁：由年干推月干。五鼠遁：由日干推時干。" },
+  { id: "f05", chapter: "第二章", front: "十天干陰陽五行？", back: "甲陽木、乙陰木、丙陽火、丁陰火、戊陽土、己陰土、庚陽金、辛陰金、壬陽水、癸陰水。" },
+  { id: "f06", chapter: "第三章", front: "強弱三看？", back: "得令（月支）、得地（根氣／藏干通根）、得勢（印比幫扶）。分程度，唔一刀切。" },
+  { id: "f07", chapter: "第三章", front: "五行相生相剋？", back: "生：木→火→土→金→水→木。剋：木剋土、土剋水、水剋火、火剋金、金剋木。" },
+  { id: "f08", chapter: "第三章", front: "寅、申藏干？", back: "寅藏甲丙戊；申藏庚壬戊。首位係本氣，力量最大。" },
+  { id: "f09", chapter: "第三章", front: "丑、未、辰、戌藏干？", back: "丑己癸辛；未己丁乙；辰戊乙癸；戌戊辛丁。" },
+  { id: "f10", chapter: "第三章", front: "用神同最旺五行分別？", back: "用神用嚟平衡全盤；最旺嗰行可能正係忌神。弱扶、強抑。" },
+  { id: "f11", chapter: "第四章", front: "天干五合？", back: "甲己合土、乙庚合金、丙辛合水、丁壬合木、戊癸合火。條件足先真化，唔足只係合絆。" },
+  { id: "f12", chapter: "第四章", front: "地支六沖？", back: "子午、丑未、寅申、卯酉、辰戌、巳亥。沖忌神可以係好事。" },
+  { id: "f13", chapter: "第四章", front: "地支六合？", back: "子丑、寅亥、卯戌、辰酉、巳申、午未。合係相牽，吉凶看用神。" },
+  { id: "f14", chapter: "第四章", front: "三合局？", back: "申子辰水、亥卯未木、寅午戌火、巳酉丑金（生旺墓成局）。" },
+  { id: "f15", chapter: "第四章", front: "三會方？", back: "寅卯辰木、巳午未火、申酉戌金、亥子丑水（同季成方，氣勢最純）。" },
+  { id: "f16", chapter: "第四章", front: "刑沖會合判斷清單？", back: "喜忌？真假？距離？旺衰？引動？合牽、沖撞、刑磨、會成勢。" },
+  { id: "f17", chapter: "第五章", front: "調候 vs 扶抑？", back: "調候治寒暖燥濕（冬寒喜火、夏燥喜水）；扶抑治強弱。氣候極端調候先，平和扶抑為主。" },
+  { id: "f18", chapter: "第五章", front: "十干物象？", back: "甲大樹、乙花草、丙太陽、丁燈火、戊高山、己田園、庚刀劍、辛珠玉、壬江河、癸雨露。" },
+  { id: "f19", chapter: "第六章", front: "十神推導口訣？", back: "生我印、我生食傷、剋我官殺、我剋財、同我比劫；異性正、同性偏（食傷異性傷官同性食神，比劫異性劫財同性比肩）。" },
+  { id: "f20", chapter: "第六章", front: "點取格局？", back: "以月令為綱：標月支藏干，睇邊個透干，本氣優先，中氣餘氣次之，再查成格／破格／救應。" },
+  { id: "f21", chapter: "第七章", front: "四吉神、四凶神？", back: "吉神順用要生護：正官、正財、正印、食神。凶神逆用要制化：七殺、傷官、偏財、偏印。" },
+  { id: "f22", chapter: "第七章", front: "建祿月劫用神？", back: "比劫當令身旺，另尋財、官殺、食傷；忌再見比劫印星幫身。" },
+  { id: "f23", chapter: "第七章", front: "正官格喜忌？", back: "喜財生官、印護官；忌傷官破官、官殺混雜。" },
+  { id: "f24", chapter: "第七章", front: "七殺格喜忌？", back: "喜食制、印化、身旺任殺；忌財生殺無制。制化得宜反成好格。" },
+  { id: "f25", chapter: "第八章", front: "專旺五格？", back: "曲直木、炎上火、稼穡土、從革金、潤下水。一氣獨旺，喜順勢洩秀，忌硬剋。" },
+  { id: "f26", chapter: "第八章", front: "從勢成立條件？", back: "日主弱極、無根、無救，跟隨旺勢；有一根一救唔好亂入從，入錯喜忌全反。" },
+  { id: "f27", chapter: "第八章", front: "用神分類次序？", back: "先形象特殊，再調候急唔急，再扶抑，最後格局；分主用、輔用、相神、忌神、仇神、閒神。神煞只作輔助。" },
+  { id: "f28", chapter: "第九章", front: "排大運順逆？", back: "陽男陰女順行，陰男陽女逆行（睇年干＋性別）；由月柱排，一步十年。" },
+  { id: "f29", chapter: "第九章", front: "起運點計？", back: "數到節氣：三日折一年、一日折四個月、一時辰折十日。" },
+  { id: "f30", chapter: "第九章", front: "大運同流年分工？", back: "命係車、大運係路（十年大勢）、流年係天氣（一年引動）。喜忌定方向，引動定應期。" },
+  { id: "f31", chapter: "第十章", front: "歲運四鏡？", back: "強弱看比例、調候看寒燥、格局看成破、刑沖看引動。刑沖係觸發器，唔係判決書。" },
+  { id: "f32", chapter: "第十一章", front: "六親星點推？", back: "印父母輩、比劫兄弟姐妹、食傷子女（女命）、官殺子女（男命）；男命正財妻，女命正官夫，偏財父、正印母。" },
+  { id: "f33", chapter: "第十一章", front: "星宮同參？", back: "星定人、宮定位：年祖上父母、月父母兄弟、日支配偶、時子女；喜忌定順逆，歲運定應期。" },
+  { id: "f34", chapter: "第十二章", front: "財官鏈？", back: "食傷生財 → 財生官 → 官印護身，鏈通則達。塞點：比劫奪財、傷官破官、官殺混雜。" },
+  { id: "f35", chapter: "第十二章", front: "財多點解唔等於富？", back: "身弱任不起財，財變壓力；要印比幫身、食傷生財、官護財。" },
+  { id: "f36", chapter: "第十三章", front: "實務四面同界限？", back: "個性睇十神配置唔好只睇日干；婚姻見沖睇救應唔好即斷離婚；健康只講傾向，唔代替醫學。" },
+  { id: "f37", chapter: "附錄", front: "全書一句流程？", back: "排盤符號 → 強弱調候 → 格局形象 → 定用神忌神 → 大運流年四鏡 → 六親財官實務。" },
+  { id: "f38", chapter: "第三章", front: "四時旺衰？", back: "春木旺、夏火旺、秋金旺、冬水旺、四季土旺；再按生剋推旺相休囚死。" },
+];
+
+// ---- 測驗題庫 ----
+const QUIZ = [
+  { id: "q01", topic: "干支", q: "年柱以咩為界？", options: ["農曆新年", "立春", "冬至", "正月初一"], answer: 1, explain: "年柱以立春為界，月柱以節氣為界，唔係農曆日期。" },
+  { id: "q02", topic: "干支", q: "五虎遁係由邊個干推邊個干？", options: ["日干推時干", "年干推月干", "月干推日干", "年干推時干"], answer: 1, explain: "五虎遁由年干推月干；五鼠遁由日干推時干。" },
+  { id: "q03", topic: "干支", q: "十干十二支點解只配出六十甲子？", options: ["古人鍾意六十", "陰陽同性相配", "地支唔夠用", "天干有重複"], answer: 1, explain: "陽干只配陽支、陰干只配陰支，所以係六十組唔係一百二十組。" },
+  { id: "q04", topic: "干支", q: "辛係咩五行陰陽？", options: ["陽金", "陰金", "陰土", "陽水"], answer: 1, explain: "庚陽金、辛陰金，物象係珠玉。" },
+  { id: "q05", topic: "五行", q: "五行相剋次序邊個啱？", options: ["木剋金", "金剋木", "水剋土", "火剋水"], answer: 1, explain: "木剋土、土剋水、水剋火、火剋金、金剋木。" },
+  { id: "q06", topic: "五行", q: "邊個講法啱？", options: ["相剋一定係壞事", "相生越多越好", "相剋係制約平衡", "五行係五種物質"], answer: 2, explain: "五行係五類性質／傾向；剋係制約，冇制約反而失衡。" },
+  { id: "q07", topic: "強弱", q: "強弱三看係邊三樣？", options: ["得令、得地、得勢", "得財、得官、得印", "年、月、日", "合、沖、刑"], answer: 0, explain: "得令睇月支、得地睇根氣、得勢睇印比幫扶。" },
+  { id: "q08", topic: "強弱", q: "「提綱」指邊一柱邊部分？", options: ["月干", "月支", "日支", "年支"], answer: 1, explain: "月支定出生季節同全盤氣勢，叫提綱，唔係月干。" },
+  { id: "q09", topic: "強弱", q: "寅支藏邊啲干？", options: ["甲丙戊", "庚壬戊", "己癸辛", "丙戊庚"], answer: 0, explain: "寅藏甲（本氣）丙戊；申藏庚壬戊；丑藏己癸辛；巳藏丙戊庚。" },
+  { id: "q10", topic: "強弱", q: "邊句啱？", options: ["身強等於命好", "最旺五行就係用神", "用神係用嚟平衡全盤", "身弱一定要從弱"], answer: 2, explain: "弱扶強抑揀用神；最旺嗰行可能係忌神。" },
+  { id: "q11", topic: "刑沖會合", q: "甲己合化邊個五行？", options: ["木", "土", "金", "水"], answer: 1, explain: "甲己合土、乙庚合金、丙辛合水、丁壬合木、戊癸合火；條件足先真化。" },
+  { id: "q12", topic: "刑沖會合", q: "邊對係地支六沖？", options: ["子丑", "寅亥", "子午", "卯戌"], answer: 2, explain: "六沖：子午、丑未、寅申、卯酉、辰戌、巳亥；其餘係六合。" },
+  { id: "q13", topic: "刑沖會合", q: "申子辰合成邊局？", options: ["木局", "火局", "水局", "金局"], answer: 2, explain: "三合：申子辰水、亥卯未木、寅午戌火、巳酉丑金。" },
+  { id: "q14", topic: "刑沖會合", q: "見沖應該點判斷？", options: ["即斷災禍", "睇沖嘅係用神定忌神", "沖一定沖散", "唔使理"], answer: 1, explain: "沖可以沖去忌神、沖開庫；吉凶看用神喜忌。" },
+  { id: "q15", topic: "調候", q: "調候同扶抑分別治咩？", options: ["調候治強弱，扶抑治寒暖", "調候治寒暖燥濕，扶抑治強弱", "兩者一樣", "調候治格局"], answer: 1, explain: "寒局喜火暖、燥局喜水潤；強弱用扶抑。" },
+  { id: "q16", topic: "調候", q: "幾時調候優先過扶抑？", options: ["永遠", "氣候極端嗰陣", "身強嗰陣", "有格局嗰陣"], answer: 1, explain: "氣候極端調候先；氣候平和以扶抑為主。" },
+  { id: "q17", topic: "調候", q: "丙火、癸水物象係？", options: ["燈火、江河", "太陽、雨露", "大樹、花草", "刀劍、珠玉"], answer: 1, explain: "丙太陽、丁燈火、壬江河、癸雨露。" },
+  { id: "q18", topic: "十神", q: "甲木日干見庚金，庚係咩十神？", options: ["正官", "七殺", "偏財", "食神"], answer: 1, explain: "金剋木，剋我同性（同陽）係七殺。" },
+  { id: "q19", topic: "十神", q: "甲木日干見丙火，丙係咩十神？", options: ["傷官", "食神", "正財", "偏印"], answer: 1, explain: "木生火，我生同性係食神；異性先係傷官。" },
+  { id: "q20", topic: "十神", q: "十神點分正偏？", options: ["好壞分", "同日干陰陽異同分", "位置分", "力量分"], answer: 1, explain: "異性為正、同性為偏（食傷、比劫命名相反要記）；正偏唔等於好壞。" },
+  { id: "q21", topic: "格局", q: "取格局以咩為綱？", options: ["年柱", "月令（月支藏干透干）", "日支", "邊個十神最多"], answer: 1, explain: "月支藏干透干定格，本氣優先，唔好數數量。" },
+  { id: "q22", topic: "格局", q: "四吉神係邊四個？", options: ["正官、正財、正印、食神", "七殺、傷官、偏財、偏印", "比肩、劫財、正官、食神", "正印、偏印、食神、傷官"], answer: 0, explain: "吉神順用要生護；凶神（七殺、傷官、偏財、偏印）逆用要制化。" },
+  { id: "q23", topic: "格局", q: "建祿月劫格應該點揀用神？", options: ["再用比劫幫身", "另尋財、官殺、食傷", "用印星生身", "唔使揀"], answer: 1, explain: "比劫當令身已旺，要財官食傷疏導，忌比劫印星。" },
+  { id: "q24", topic: "格局", q: "食神格最忌邊個？", options: ["正財", "偏印奪食", "正官", "比肩"], answer: 1, explain: "食神喜財承接，忌偏印（梟神）奪食破格。" },
+  { id: "q25", topic: "形象", q: "專旺格同普通身旺分別？", options: ["冇分別", "專旺一氣獨旺氣勢純粹，喜順勢", "專旺要用剋制", "身旺即係專旺"], answer: 1, explain: "專旺喜順勢洩秀忌硬剋；普通身旺用扶抑。" },
+  { id: "q26", topic: "形象", q: "神煞喺分析入面嘅位置？", options: ["主菜，取代結構", "輔助配菜，配合用神先有力", "唔使睇強弱", "見貴人即富貴"], answer: 1, explain: "結構係主菜，神煞係配菜。" },
+  { id: "q27", topic: "大運流年", q: "陰年女命大運順行定逆行？", options: ["逆行", "順行", "睇日干", "睇月支"], answer: 1, explain: "陽男陰女順行，陰男陽女逆行，睇年干＋性別。" },
+  { id: "q28", topic: "大運流年", q: "起運點計？", options: ["數農曆月份", "數節氣，三日折一年", "生日加十年", "睇時辰"], answer: 1, explain: "三日折一年、一日折四個月、一時辰折十日。" },
+  { id: "q29", topic: "大運流年", q: "流年見財官，係咪即係好運？", options: ["係", "唔係，要睇原局喜忌", "睇財官數量", "睇邊年"], answer: 1, explain: "歲運吉凶係同原局喜忌嘅關係，唔係干支本身屬性。" },
+  { id: "q30", topic: "大運流年", q: "歲運四鏡係邊四面？", options: ["強弱、調候、格局、刑沖", "年、月、日、時", "財、官、印、食", "合、沖、刑、害"], answer: 0, explain: "強弱看比例、調候看寒燥、格局看成破、刑沖看引動。" },
+  { id: "q31", topic: "六親", q: "女命配偶星係邊個？", options: ["正財", "正官", "偏財", "食神"], answer: 1, explain: "男命正財妻，女命正官夫，唔好男女同一表。" },
+  { id: "q32", topic: "六親", q: "日支係邊個宮位？", options: ["父母宮", "配偶宮", "子女宮", "兄弟宮"], answer: 1, explain: "年祖上父母、月父母兄弟、日支配偶、時子女；星宮同參。" },
+  { id: "q33", topic: "財官", q: "財官鏈正確次序？", options: ["官生財生食傷", "食傷生財、財生官、官印護身", "印生財生官", "比劫生財生官"], answer: 1, explain: "鏈通則達；塞點係比劫奪財、傷官破官、官殺混雜。" },
+  { id: "q34", topic: "財官", q: "身弱財旺應該點？", options: ["即斷大富", "要印比幫身先任得起財", "再加財星", "用傷官"], answer: 1, explain: "財多唔等於富，身弱任不起反成壓力。" },
+  { id: "q35", topic: "實務", q: "婚姻宮被沖，正確態度？", options: ["即斷離婚", "睇救應同歲運引動先判斷", "唔使理", "睇桃花"], answer: 1, explain: "星宮同參，見沖唔好即斷，要睇喜忌救應。" },
+  { id: "q36", topic: "實務", q: "健康五行判斷嘅界限？", options: ["可以代替診斷", "只講先天傾向，唔代替醫學", "見剋即病", "唔使睇醫生"], answer: 1, explain: "五行失衡只講傾向；有問題睇醫生。" },
+];
+
+// ---- 術語表（搜尋用）----
+const GLOSSARY = [
+  { term: "日主", def: "日干，命主中心，其他干支睇同佢嘅生剋關係。", chapter: "第三章" },
+  { term: "提綱", def: "月支，定出生季節同全盤氣勢，權重最高。", chapter: "第三章" },
+  { term: "用神", def: "用嚟平衡全盤嘅五行／十神，分扶抑、調候、格局三個視角。", chapter: "第三、五、六章" },
+  { term: "忌神", def: "破壞平衡、傷用神嘅力量；歲運吉凶睇幫邊邊。", chapter: "第八章" },
+  { term: "藏干", def: "地支入面藏嘅天干，計力量、通根、十神要拆開睇。", chapter: "第三章" },
+  { term: "調候", def: "調節命局寒暖燥濕，寒喜火暖、燥喜水潤。", chapter: "第五章" },
+  { term: "格局", def: "以月令為綱嘅全盤主導結構，成敗看用神同救應。", chapter: "第六、七章" },
+  { term: "專旺", def: "一氣獨旺氣勢純粹，喜順勢洩秀忌硬剋。", chapter: "第八章" },
+  { term: "從勢", def: "日主弱極無根無救，跟隨旺勢；入錯喜忌全反。", chapter: "第八章" },
+  { term: "大運", def: "由月柱順逆排，十年一步，管十年大勢。", chapter: "第九章" },
+  { term: "流年", def: "一年干支，管一年引動應期。", chapter: "第九章" },
+  { term: "歲運四鏡", def: "強弱、調候、格局、刑沖四面同照歲運入局。", chapter: "第十章" },
+  { term: "星宮同參", def: "六親十神星同柱位宮一齊睇，喜忌定順逆。", chapter: "第十一章" },
+  { term: "財官鏈", def: "食傷生財、財生官、官印護身，鏈通則達。", chapter: "第十二章" },
+  { term: "十神", def: "以日干為我嘅關係角色：印、食傷、官殺、財、比劫各分正偏。", chapter: "第六章" },
+  { term: "刑沖會合", def: "合牽、沖撞、刑磨、會成勢；吉凶看用神。", chapter: "第四章" },
+];
+
+</script>
+<script>
+"use strict";
+/* 自學八字 — 單一檔案、無外部依賴。
+   進度存喺呢部裝置／呢個瀏覽器嘅 localStorage。 */
+var LS_KEY = "zixue-bazi-offline-v1";
+var storageOK = true;
+function defaultState(){return{done:[],lastChapter:null,cards:{},quizAttempts:[],worksheets:[],stems:["甲","丙","戊","庚"],branches:["子","寅","午","申"]};}
+var S = defaultState();
+try{
+  var raw = localStorage.getItem(LS_KEY);
+  if(raw){var p=JSON.parse(raw); if(p&&typeof p==="object") S=Object.assign(defaultState(),p);}
+  localStorage.setItem(LS_KEY+".probe","1"); localStorage.removeItem(LS_KEY+".probe");
+}catch(e){storageOK=false;}
+function save(){
+  if(!storageOK) return;
+  try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){storageOK=false;notice="呢個瀏覽器唔畀儲存進度，今次用完關閉後進度會冇咗。";}
+}
+var tab="home", chapterId=null, notice="";
+var revealed={};
+var cardFilter="all", cardOrder=FLASHCARDS.map(function(f){return f.id;}), cardPos=0, cardFlipped=false;
+var quizRun=null, quizFinished=null;
+var drill=null, drillPicked=null, drillRight=0, drillTotal=0, drillStreak=0;
+var openSheets={};
+var confirmDeleteId=null;
+var searchQ="";
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function stemOf(n){return STEMS.filter(function(s){return s.name===n;})[0];}
+function branchOf(n){return BRANCHES.filter(function(b){return b.name===n;})[0];}
+function quizBest(){
+  var best=null;
+  S.quizAttempts.forEach(function(a){if(!best||a.score/a.total>best.score/best.total)best=a;});
+  return best;
+}
+function lastWrong(){return S.quizAttempts.length?S.quizAttempts[0].wrong:[];}
+
+var TABS=[["home","首頁","⌂"],["course","課程","書"],["charts","圖表","圖"],["cards","閃卡","卡"],["quiz","測驗","測"],["practice","練習","練"]];
+function renderTabs(){
+  document.getElementById("tabbar").innerHTML=TABS.map(function(t){
+    return '<button type="button" data-act="tab" data-v="'+t[0]+'" class="'+(tab===t[0]?"on":"")+'"'+(tab===t[0]?' aria-current="page"':"")+'>'
+      +'<span class="ic" aria-hidden="true">'+t[2]+'</span>'+t[1]+'</button>';
+  }).join("");
+}
+function render(scrollTop){
+  renderTabs();
+  var el=document.getElementById("app");
+  var html="";
+  if(notice) html+='<div class="notice" role="status"><span>'+esc(notice)+'</span><button type="button" data-act="notice-x" aria-label="關閉提示">×</button></div>';
+  if(tab==="home") html+=viewHome();
+  else if(tab==="course") html+=chapterId?viewChapter():viewCourse();
+  else if(tab==="charts") html+=viewCharts();
+  else if(tab==="cards") html+=viewCards();
+  else if(tab==="quiz") html+=viewQuiz();
+  else if(tab==="practice") html+=viewPractice();
+  el.innerHTML=html;
+  if(scrollTop) window.scrollTo(0,0);
+  var si=document.getElementById("search");
+  if(si&&searchQ){si.focus();var v=si.value;si.value="";si.value=v;}
+}
+function go(t){tab=t;if(t!=="course")chapterId=null;render(true);}
+function openChapter(id){chapterId=id;tab="course";revealed={};S.lastChapter=id;save();render(true);}
+
+/* ---------- 首頁 ---------- */
+function progressRing(pct){
+  var r=34,c=2*Math.PI*r;
+  return '<svg class="ring" viewBox="0 0 84 84" role="img" aria-label="學習進度 '+pct+'%">'
+    +'<circle cx="42" cy="42" r="'+r+'" fill="none" stroke="var(--border)" stroke-width="9"/>'
+    +'<circle cx="42" cy="42" r="'+r+'" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+(c-c*pct/100)+'" transform="rotate(-90 42 42)"/>'
+    +'<text x="42" y="49" text-anchor="middle" font-size="19" font-weight="700" fill="var(--text)">'+pct+'%</text></svg>';
+}
+function chapterRow(c){
+  var done=S.done.indexOf(c.id)>=0;
+  var num=c.num.replace("第","").replace("章","");
+  return '<li><button type="button" class="rowbtn" data-act="chapter" data-v="'+c.id+'">'
+    +'<span class="badge'+(done?" done":"")+'" aria-hidden="true">'+(done?"✓":esc(num))+'</span>'
+    +'<span style="min-width:0"><b style="font-family:var(--serif);font-size:18px">'+esc(c.title)+'</b>'
+    +'<span class="dim small" style="display:block">'+esc(c.mainline)+'</span></span></button></li>';
+}
+
+function beginnerHTML(c){
+  var items=BEGINNER[c.id];
+  if(!items||!items.length)return "";
+  return '<section class="beginner" aria-label="零基礎詳細講解">'
+    +'<div class="lab">冇基礎都睇得明 · 先睇呢度</div>'
+    +'<h2>零基礎詳細講解（易明版）</h2>'
+    +'<p class="intro">先講人話、用生活比喻記、逐步拆解，最後做小練習。睇明呢度，先再睇下面逐節重點同口訣。</p>'
+    +items.map(function(it){
+      var isPractice=it.h.indexOf("小練習")>=0;
+      var body=it.body, answer="";
+      if(isPractice){
+        var i=body.indexOf("答：");
+        if(i>=0){answer=body.slice(i+2);body=body.slice(0,i);}
+      }
+      return '<div class="b-item"><h3>'+esc(it.h)+'</h3><p>'+esc(body)+'</p>'
+        +(answer?'<details class="answer"><summary>諗完先撳：睇答案</summary><p>'+esc(answer)+'</p></details>':"")
+        +'</div>';
+    }).join("")
+    +'</section>';
+}
+function roadmapHTML(){
+  var stages=[
+    ["第一階段","第 1–3 章 · 打好基礎","搞清八字係咩、干支點排、強弱點分。唔好一嚟就背表，先明概念。",["ch1","ch2","ch3"]],
+    ["第二階段","第 4–6 章 · 互動與角色","學刑沖會合、調候，再入十神同格局——十神係成個分析嘅語言。",["ch4","ch5","ch6"]],
+    ["第三階段","第 7–10 章 · 成敗與時間","學格局成敗、形象分類，再學大運流年同歲運四鏡，知道幾時應事。",["ch7","ch8","ch9","ch10"]],
+    ["第四階段","第 11–13 章＋附錄 · 實務應用","最後先應用六親、財官、個性事業婚姻健康，用附錄八步流程逐命練習。",["ch11","ch12","ch13","appendix"]]
+  ];
+  return '<h2 class="sec">零基礎四階段學習路線</h2>'
+    +'<p class="dim" style="line-height:1.8">冇基礎唔緊要，順住四個階段慢慢學。每章先睇「零基礎詳細講解」，再睇圖表，之後先睇重點同口訣，最後做小練習。</p>'
+    +'<div class="roadmap">'+stages.map(function(s){
+      return '<section class="stage"><span class="no">'+s[0]+'</span><h3>'+s[1]+'</h3><p>'+s[2]+'</p>'
+        +'<div class="links">'+s[3].map(function(id){
+          var c=CHAPTERS.filter(function(x){return x.id===id;})[0];
+          var done=S.done.indexOf(id)>=0;
+          return '<button type="button" data-act="chapter" data-v="'+id+'">'+(done?"✓ ":"")+esc(c.num)+" "+esc(c.title)+'</button>';
+        }).join("")+'</div></section>';
+    }).join("")+'</div>'
+    +'<details class="glossary"><summary>零基礎詞彙表（唔明術語撳開查）</summary>'
+    +'<p class="dim" style="line-height:1.8;margin:0">學到邊度見到唔明嘅術語，返嚟呢度查人話解釋。</p><dl>'
+    +BEGINNER_GLOSSARY.map(function(g){return '<dt>'+esc(g.term)+'</dt><dd>'+esc(g.def)+'</dd>';}).join("")
+    +'</dl></details>';
+}
+function viewHome(){
+  var doneCount=CHAPTERS.filter(function(c){return S.done.indexOf(c.id)>=0;}).length;
+  var pct=Math.round(doneCount/CHAPTERS.length*100);
+  var next=CHAPTERS.filter(function(c){return c.id===S.lastChapter&&S.done.indexOf(c.id)<0;})[0]
+    ||CHAPTERS.filter(function(c){return S.done.indexOf(c.id)<0;})[0]
+    ||CHAPTERS[CHAPTERS.length-1];
+  var known=Object.keys(S.cards).filter(function(k){return S.cards[k]==="known";}).length;
+  var best=quizBest();
+  var h='<p class="small dim" style="margin:0">《八字命理學基礎教程》陸致極 · 逐章自學</p>'
+    +'<h1>全書一句流程</h1><div class="flow" aria-label="全書流程">'
+    +FLOW.map(function(f,i){return '<span class="chip">'+esc(f)+'</span>'+(i<FLOW.length-1?'<span class="arrow" aria-hidden="true">→</span>':"");}).join("")
+    +'</div>'
+    +'<div class="card progress-wrap">'+progressRing(pct)
+    +'<div style="min-width:0;flex:1"><p style="font-size:18px;font-weight:600;margin:0">已完成 '+doneCount+' / '+CHAPTERS.length+' 章（連附錄）</p>'
+    +'<p class="small dim">閃卡識咗 '+known+' / '+FLASHCARDS.length+' 張'+(best?' · 測驗最佳 '+best.score+'/'+best.total:' · 未做過測驗')+'</p>'
+    +'<button type="button" class="btn btn-p" data-act="chapter" data-v="'+next.id+'">繼續學習：'+esc(next.num)+' '+esc(next.title)+'</button>'
+    +'</div></div>'
+    +roadmapHTML()
+    +'<h2 class="sec"><label for="search">搜尋章節／術語</label></h2>'
+    +'<input id="search" class="search" type="search" placeholder="例如：調候、七殺、提綱、大運…" value="'+esc(searchQ)+'">';
+  var q=searchQ.trim();
+  if(q){
+    var ch=CHAPTERS.filter(function(c){return c.title.indexOf(q)>=0||c.mainline.indexOf(q)>=0||c.sections.some(function(s){return s.h.indexOf(q)>=0||s.body.indexOf(q)>=0;})||(BEGINNER[c.id]||[]).some(function(s){return s.h.indexOf(q)>=0||s.body.indexOf(q)>=0;});});
+    var tm=GLOSSARY.filter(function(g){return g.term.indexOf(q)>=0||g.def.indexOf(q)>=0;});
+    var cd=FLASHCARDS.filter(function(f){return f.front.indexOf(q)>=0||f.back.indexOf(q)>=0;});
+    h+='<div style="display:grid;gap:9px;margin-top:12px">';
+    if(!ch.length&&!tm.length&&!cd.length) h+='<p class="dim">搵唔到「'+esc(q)+'」，試下其他關鍵字。</p>';
+    ch.forEach(function(c){h+='<button type="button" class="card" style="text-align:left" data-act="chapter" data-v="'+c.id+'"><b style="font-family:var(--serif)">'+esc(c.num)+' '+esc(c.title)+'</b><span class="dim small" style="display:block">'+esc(c.mainline)+'</span></button>';});
+    tm.forEach(function(g){h+='<div class="card"><b style="font-family:var(--serif);color:var(--accent)">'+esc(g.term)+'</b> <span class="tiny dim">'+esc(g.chapter)+'</span><span class="small" style="display:block">'+esc(g.def)+'</span></div>';});
+    cd.slice(0,5).forEach(function(f){h+='<button type="button" class="card small" style="text-align:left" data-act="tab" data-v="cards"><b>閃卡 · '+esc(f.chapter)+'</b> — '+esc(f.front)+'</button>';});
+    h+='</div>';
+  }
+  h+='<h2 class="sec">今日溫咩好？</h2><div class="grid2">'
+    +[["charts","圖表溫習","五行五角、十神放射、速查表"],["cards","記憶閃卡",FLASHCARDS.length+" 張口訣同核心規則"],["quiz","自測測驗",QUIZ.length+" 題，即時解釋"],["practice","排盤練習","干支標十神＋附錄工作表"]]
+      .map(function(t){return '<button type="button" class="tile" data-act="tab" data-v="'+t[0]+'"><b>'+t[1]+'</b><span>'+t[2]+'</span></button>';}).join("")
+    +'</div>'
+    +'<h2 class="sec">十三章主線</h2><ol class="list">'+CHAPTERS.map(chapterRow).join("")+'</ol>'
+    +'<footer class="foot">內容按《八字命理學基礎教程》（陸致極，萬里機構，2016）筆記以自己文字概括，圖表為原創重繪。<br>'
+    +'作者立場係「偉大的假說」，相關未等因果；健康只講傾向，唔代替醫學。</footer>';
+  return h;
+}
+
+/* ---------- 課程 ---------- */
+function viewCourse(){
+  return '<h1>逐章學習</h1><p class="dim">十三章＋附錄，每章有零基礎詳細講解（先講人話、生活比喻、小練習連答案），順住四階段路線學落去。完成一章就喺章入面標記。</p>'
+    +'<ol class="list" style="margin-top:18px">'+CHAPTERS.map(function(c){
+      var done=S.done.indexOf(c.id)>=0;
+      return '<li><button type="button" class="card" style="width:100%;text-align:left" data-act="chapter" data-v="'+c.id+'">'
+        +'<span style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b style="font-family:var(--serif);font-size:20px">'+esc(c.num)+'　'+esc(c.title)+'</b><span class="tiny dim">'+esc(c.pages)+'</span></span>'
+        +'<span class="dim" style="display:block;margin-top:4px;line-height:1.65">'+esc(c.mainline)+'</span>'
+        +'<span class="pill'+(done?" done":"")+'" style="margin-top:9px">'+(done?"✓ 已完成":"未完成")+'</span></button></li>';
+    }).join("")+'</ol>';
+}
+function viewChapter(){
+  var c=CHAPTERS.filter(function(x){return x.id===chapterId;})[0];
+  if(!c) return viewCourse();
+  var idx=CHAPTERS.indexOf(c), prev=CHAPTERS[idx-1], next=CHAPTERS[idx+1];
+  var done=S.done.indexOf(c.id)>=0;
+  var h='<button type="button" class="backlink" data-act="course-list">← 返回課程目錄</button>'
+    +'<p class="small dim" style="margin:12px 0 0">'+esc(c.num)+' · '+esc(c.pages)+'</p>'
+    +'<h1>'+esc(c.title)+'</h1>'
+    +'<div class="mainline"><div class="lab">一句記晒</div><div class="txt">'+esc(c.mainline)+'</div></div>'
+    +beginnerHTML(c)
+    +'<h2 class="sec">逐節重點</h2><div style="display:grid;gap:14px">'
+    +c.sections.map(function(s){return '<section class="card"><h3>'+esc(s.h)+'</h3><p style="line-height:1.9;margin:0">'+esc(s.body)+'</p></section>';}).join("")
+    +'</div>'
+    +'<h2 class="sec">易混淆位</h2><ul class="list">'
+    +c.pitfalls.map(function(p){return '<li class="pitfall"><b aria-hidden="true">!</b>'+esc(p)+'</li>';}).join("")
+    +'</ul>'
+    +'<h2 class="sec">口訣</h2><div class="mnemonic">'+c.mnemonic.map(function(l){return '<p>'+esc(l)+'</p>';}).join("")+'</div>'
+    +'<h2 class="sec">自測（諗完先撳提示）</h2><ol class="list">'
+    +c.selfTest.map(function(t,i){
+      return '<li class="card"><p style="font-weight:600;line-height:1.65;margin:0">'+(i+1)+'. '+esc(t.q)+'</p>'
+        +(revealed[i]?'<p class="dim" style="line-height:1.75">'+esc(t.hint)+'</p>'
+          :'<button type="button" class="btn btn-o" style="margin-top:9px;padding:6px 18px" data-act="hint" data-v="'+i+'">睇提示</button>')
+        +'</li>';
+    }).join("")
+    +'</ol>'
+    +'<button type="button" class="btn btn-block" style="margin-top:30px;padding:14px;font-size:18px;'+(done?'border:2px solid var(--green);color:var(--green);background:var(--surface)':'background:var(--green);color:#fff')+'" data-act="toggle-done" data-v="'+c.id+'">'
+    +(done?"✓ 已完成（撳一下取消標記）":"標記呢章完成")+'</button>'
+    +'<div class="navrow">'
+    +(prev?'<button type="button" class="btn btn-n" data-act="chapter" data-v="'+prev.id+'">← '+esc(prev.num)+'</button>':"")
+    +(next?'<button type="button" class="btn btn-p" data-act="chapter" data-v="'+next.id+'">下一章：'+esc(next.title)+' →</button>'
+          :'<button type="button" class="btn btn-p" data-act="tab" data-v="quiz">全書學完，去做測驗 →</button>')
+    +'</div>';
+  return h;
+}
+
+/* ---------- 圖表 ---------- */
+function chartCard(title,inner,note){
+  return '<section class="card" style="margin-top:18px"><h3 style="font-size:21px;margin-bottom:12px">'+esc(title)+'</h3>'+inner
+    +(note?'<p class="chart-note">'+esc(note)+'</p>':"")+'</section>';
+}
+function simpleTable(head,rows){
+  return '<div class="tblwrap"><table><thead><tr>'+head.map(function(x){return '<th>'+esc(x)+'</th>';}).join("")+'</tr></thead><tbody>'
+    +rows.map(function(r,i){return '<tr'+(i%2?' class="alt"':"")+'>'+r.map(function(x){return '<td>'+esc(x)+'</td>';}).join("")+'</tr>';}).join("")
+    +'</tbody></table></div>';
+}
+function wuxingSVG(){
+  var els=["木","火","土","金","水"],cx=160,cy=150,r=105,pts=[];
+  els.forEach(function(_,i){var a=(-90+i*72)*Math.PI/180;pts.push({x:cx+r*Math.cos(a),y:cy+r*Math.sin(a)});});
+  var h='<svg viewBox="0 0 320 300" style="display:block;margin:0 auto;width:100%;max-width:340px" role="img" aria-label="五行生剋五角圖">'
+    +'<defs><marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a7c59"/></marker>'
+    +'<marker id="arrK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b35c2e"/></marker></defs>';
+  pts.forEach(function(p,i){
+    var q=pts[(i+1)%5],mx=(p.x+q.x)/2,my=(p.y+q.y)/2,dx=mx-cx,dy=my-cy,len=Math.hypot(dx,dy)||1;
+    h+='<line x1="'+p.x+'" y1="'+p.y+'" x2="'+q.x+'" y2="'+q.y+'" stroke="#4a7c59" stroke-width="2.5" marker-end="url(#arrG)" opacity="0.85"/>'
+      +'<text x="'+(mx+dx/len*16)+'" y="'+(my+dy/len*16+4)+'" text-anchor="middle" font-size="12" fill="#4a7c59">生</text>';
+  });
+  pts.forEach(function(p,i){
+    var q=pts[(i+2)%5];
+    h+='<line x1="'+p.x+'" y1="'+p.y+'" x2="'+q.x+'" y2="'+q.y+'" stroke="#b35c2e" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrK)" opacity="0.8"/>';
+  });
+  h+='<text x="'+cx+'" y="'+(cy-2)+'" text-anchor="middle" font-size="13" fill="var(--dim)">外圈相生</text>'
+    +'<text x="'+cx+'" y="'+(cy+16)+'" text-anchor="middle" font-size="13" fill="var(--dim)">內星相剋</text>';
+  pts.forEach(function(p,i){
+    h+='<circle cx="'+p.x+'" cy="'+p.y+'" r="27" fill="'+ELEMENT_COLOR[els[i]]+'"/>'
+      +'<text x="'+p.x+'" y="'+(p.y+8)+'" text-anchor="middle" font-size="24" font-weight="700" fill="#fffaf0">'+els[i]+'</text>';
+  });
+  return h+'</svg>';
+}
+function shishenSVG(){
+  var groups=[["生我","正印 · 偏印","靠山學歷"],["我生","食神 · 傷官","才華輸出"],["我剋","正財 · 偏財","資源目標"],["剋我","正官 · 七殺","規矩壓力"],["同我","比肩 · 劫財","同伴競爭"]];
+  var cx=170,cy=160,r=112;
+  var h='<svg viewBox="0 0 340 320" style="display:block;margin:0 auto;width:100%;max-width:360px" role="img" aria-label="十神中心放射圖">';
+  groups.forEach(function(g,i){
+    var a=(-90+i*72)*Math.PI/180,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);
+    h+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'" stroke="var(--border)" stroke-width="2"/>'
+      +'<rect x="'+(x-52)+'" y="'+(y-30)+'" width="104" height="60" rx="12" fill="var(--surface)" stroke="#b35c2e" stroke-width="1.5"/>'
+      +'<text x="'+x+'" y="'+(y-8)+'" text-anchor="middle" font-size="12" fill="#b35c2e" font-weight="700">'+g[0]+'</text>'
+      +'<text x="'+x+'" y="'+(y+9)+'" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">'+g[1]+'</text>'
+      +'<text x="'+x+'" y="'+(y+24)+'" text-anchor="middle" font-size="11" fill="var(--dim)">'+g[2]+'</text>';
+  });
+  h+='<circle cx="'+cx+'" cy="'+cy+'" r="34" fill="#23201b"/>'
+    +'<text x="'+cx+'" y="'+(cy-2)+'" text-anchor="middle" font-size="17" font-weight="700" fill="#f7f1e5">日干</text>'
+    +'<text x="'+cx+'" y="'+(cy+17)+'" text-anchor="middle" font-size="11" fill="#f7f1e5">（我）</text></svg>';
+  return h;
+}
+function fourPillarsHTML(){
+  var cols=[["年柱","年干","年支","祖上父母宮\n早年"],["月柱","月干","月支 ★提綱","父母兄弟宮\n青年・定格局"],["日柱","日干 ★主角","日支","配偶宮\n中年"],["時柱","時干","時支","子女宮\n晚年"]];
+  return '<div class="pillars" role="img" aria-label="四柱骨架圖">'+cols.map(function(c){
+    return '<div class="pillar"><div class="pn">'+c[0]+'</div><div class="cell">'+c[1]+'</div><div class="cell">'+c[2]+'</div><div class="note">'+c[3]+'</div></div>';
+  }).join("")+'</div>';
+}
+function caiguanHTML(){
+  var steps=[["食傷","才華輸出"],["財","資源成果"],["官","地位責任"],["印","護身學識"],["身（日主）","能任先算數"]];
+  return '<div class="chain">'+steps.map(function(s,i){
+    return '<span class="step"><b>'+s[0]+'</b><span>'+s[1]+'</span></span>'+(i<steps.length-1?'<span class="arrow" aria-hidden="true">→</span>':"");
+  }).join("")+'</div><p class="chart-note" style="text-align:center">食傷生財 → 財生官 → 官印護身，鏈通則達。塞點：比劫奪財、傷官破官、官殺混雜、身弱任不起。</p>';
+}
+function mirrorsHTML(){
+  var m=[["強弱鏡","歲運入局重計比例\n身弱喜生扶，身旺喜剋洩"],["調候鏡","睇寒燥有冇改善\n寒局火暖，燥局水潤"],["格局鏡","成格定破格\n入用神成格，入忌神睇救應"],["刑沖鏡","引動邊一柱邊宮位\n刑沖係觸發器，唔係判決書"]];
+  return '<div class="mirrors">'+m.map(function(x){return '<div class="mirror"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>';}).join("")+'</div>';
+}
+function eightStepsHTML(){
+  var steps=["排盤核對節氣、大運順逆起運","標十神、拆藏干","查刑沖會合（喜忌真假距離旺衰引動）","強弱三看：得令、得地、得勢","調候寒燥：極端調候先，平和扶抑主","格局形象：月令取格，專旺從勢並強普通","定用神忌神（主用、相神、忌神分清）","歲運四鏡入局 → 實務對應，結論分傾向／應期／救應／不確定"];
+  return '<ol class="steps">'+steps.map(function(s,i){return '<li><span class="n">'+(i+1)+'</span><span style="padding-top:3px">'+esc(s)+'</span></li>';}).join("")+'</ol>';
+}
+function viewCharts(){
+  return '<h1>圖表溫習</h1><p class="dim">睇圖記框架，睇文字溫細節。圖表按書中概念原創重繪。</p>'
+    +chartCard("五行生剋五角圖",wuxingSVG(),"相生：木生火、火生土、土生金、金生水、水生木。相剋：木剋土、土剋水、水剋火、火剋金、金剋木。剋係制約平衡，唔係壞事。")
+    +chartCard("十神中心放射圖",shishenSVG(),"以日干為我：生我印、我生食傷、我剋財、剋我官殺、同我比劫。異性為正、同性為偏（食傷、比劫命名要記）。")
+    +chartCard("四柱骨架",fourPillarsHTML(),"日干係主角，月支係提綱（定季節氣勢同格局）。四柱亦係時間定位：年早年、月青年、日中年、時晚年，唔好講死。")
+    +chartCard("地支藏干速查",simpleTable(["地支","藏干（本氣行先）"],BRANCHES.map(function(b){return [b.name+"（"+(b.yin?"陰":"陽")+b.element+"）",b.hidden.join("、")];})))
+    +chartCard("刑沖會合速查",simpleTable(["類別","組合"],[
+      ["天干五合","甲己土、乙庚金、丙辛水、丁壬木、戊癸火"],
+      ["天干相沖","甲庚、乙辛、丙壬、丁癸（戊己無沖；丙庚、丁辛只論剋）"],
+      ["地支六合","子丑、寅亥、卯戌、辰酉、巳申、午未"],
+      ["地支六沖","子午、丑未、寅申、卯酉、辰戌、巳亥"],
+      ["六害","子未、丑午、寅巳、卯辰、申亥、酉戌"],
+      ["三刑","寅巳申、丑戌未、子卯；自刑辰午酉亥重見"],
+      ["三會方","寅卯辰木、巳午未火、申酉戌金、亥子丑水"],
+      ["三合局","申子辰水、亥卯未木、寅午戌火、巳酉丑金"]
+    ]),"判斷清單：喜忌？真假？距離？旺衰？引動？合牽、沖撞、刑磨、會成勢，吉凶看用神。")
+    +chartCard("八格順用逆用",simpleTable(["格局","喜","忌"],[
+      ["正官（吉·順）","財生官、印護官","傷官破官、官殺混雜"],
+      ["正財（吉·順）","身旺、食傷生財、官護財","比劫奪財、身弱財旺"],
+      ["正印（吉·順）","官殺生印、身弱得印","財破印、印太旺"],
+      ["食神（吉·順）","財承接","偏印奪食、食多洩身"],
+      ["七殺（凶·逆）","食制、印化、身旺任殺","財生殺無制"],
+      ["傷官（凶·逆）","配印、配財、傷盡","傷官見官無救"],
+      ["偏財（凶·逆）","身旺任財、食傷生財","比劫奪財"],
+      ["偏印（凶·逆）","身弱得印、官殺生印","奪食、印太旺"],
+      ["建祿月劫","財、官殺、食傷另尋用","比劫、印星再幫身"]
+    ]),"吉神順用要生護，凶神逆用要制化；吉神被傷破格，凶神得制成格。成敗睇救應。")
+    +chartCard("六親表",simpleTable(["關係","男命","女命"],[
+      ["配偶","正財","正官"],["父","偏財","偏財"],["母","正印","正印"],
+      ["子女","官殺","食傷"],["兄弟姐妹","比劫","比劫"],
+      ["宮位","年祖上父母、月父母兄弟、日支配偶、時子女","同左"]
+    ]),"星定人、宮定位、喜忌定順逆、歲運定應期。數量唔好硬斷，傳統分法有時代局限。")
+    +chartCard("財官網絡",caiguanHTML())
+    +chartCard("歲運四鏡",mirrorsHTML(),"先定原局喜忌，再入大運流年四鏡檢查，最後定應事柱位十神。")
+    +chartCard("附錄八步流程",eightStepsHTML());
+}
+
+/* ---------- 閃卡 ---------- */
+function cardDeck(){
+  return cardOrder.map(function(id){return FLASHCARDS.filter(function(f){return f.id===id;})[0];})
+    .filter(Boolean)
+    .filter(function(f){return cardFilter==="all"?true:cardFilter==="unknown"?S.cards[f.id]==="unknown":!S.cards[f.id];});
+}
+function viewCards(){
+  var known=FLASHCARDS.filter(function(f){return S.cards[f.id]==="known";}).length;
+  var unknown=FLASHCARDS.filter(function(f){return S.cards[f.id]==="unknown";}).length;
+  var deck=cardDeck();
+  if(cardPos>deck.length-1)cardPos=Math.max(0,deck.length-1);
+  var card=deck[cardPos];
+  var h='<h1>記憶閃卡</h1><p class="dim">識咗 '+known+' 張 · 未識 '+unknown+' 張 · 未標記 '+(FLASHCARDS.length-known-unknown)+' 張</p>'
+    +'<div class="filters">'
+    +[["all","全部"],["unknown","只溫未識"],["unmarked","未標記"]].map(function(f){
+      return '<button type="button" class="'+(cardFilter===f[0]?"on":"")+'" data-act="card-filter" data-v="'+f[0]+'">'+f[1]+'</button>';
+    }).join("")
+    +'<button type="button" data-act="card-shuffle">洗牌</button></div>';
+  if(!card){
+    h+='<p class="card" style="text-align:center;font-size:18px;padding:26px">呢個篩選冇卡啦，轉返「全部」繼續溫。</p>';
+  }else{
+    h+='<p class="small dim" style="text-align:center">'+esc(card.chapter)+' · 第 '+(cardPos+1)+' / '+deck.length+' 張'
+      +(S.cards[card.id]==="known"?" · ✓ 識":S.cards[card.id]==="unknown"?" · 未識":"")+'</p>'
+      +'<button type="button" class="flashcard" data-act="card-flip" aria-label="'+(cardFlipped?"翻返問題面":"翻卡睇答案")+'">'
+      +'<span class="lab">'+(cardFlipped?"答案":"問題（撳卡翻面）")+'</span>'
+      +'<span class="'+(cardFlipped?"back":"front")+'">'+esc(cardFlipped?card.back:card.front)+'</span></button>'
+      +'<div class="markrow"><button type="button" class="btn-unknown" data-act="card-mark" data-v="unknown">未識</button>'
+      +'<button type="button" class="btn-known" data-act="card-mark" data-v="known">識 ✓</button></div>'
+      +'<div class="pager"><button type="button" class="btn btn-n" data-act="card-move" data-v="-1"'+(cardPos===0?" disabled":"")+'>← 上一張</button>'
+      +'<button type="button" class="btn btn-n" data-act="card-move" data-v="1"'+(cardPos>=deck.length-1?" disabled":"")+'>下一張 →</button></div>';
+  }
+  return h;
+}
+
+/* ---------- 測驗 ---------- */
+function startQuiz(qs){quizFinished=null;quizRun={qs:qs,idx:0,picked:null,wrong:[],score:0};render(true);}
+function viewQuiz(){
+  if(quizRun){
+    var q=quizRun.qs[quizRun.idx];
+    var h='<p class="small dim" style="margin:0">'+esc(q.topic)+' · 第 '+(quizRun.idx+1)+' / '+quizRun.qs.length+' 題 · 已答啱 '+quizRun.score+' 題</p>'
+      +'<div class="bar"><i style="width:'+(quizRun.idx/quizRun.qs.length*100)+'%"></i></div>'
+      +'<h1 style="font-size:25px;line-height:1.55">'+esc(q.q)+'</h1><div>'
+      +q.options.map(function(opt,i){
+        var cls="opt";
+        if(quizRun.picked!==null){
+          if(i===q.answer)cls+=" right";
+          else if(i===quizRun.picked)cls+=" wrong";
+          else cls+=" faded";
+        }
+        return '<button type="button" class="'+cls+'" data-act="quiz-pick" data-v="'+i+'"'+(quizRun.picked!==null?" disabled":"")+'>'
+          +esc(opt)+(quizRun.picked!==null&&i===q.answer?" ✓":"")+(quizRun.picked===i&&i!==q.answer?" ✗":"")+'</button>';
+      }).join("")+'</div>';
+    if(quizRun.picked!==null){
+      h+='<div class="card" style="margin-top:18px"><p style="font-weight:700;margin:0">'+(quizRun.picked===q.answer?"答啱 ✓":"答錯，記住呢點：")+'</p>'
+        +'<p style="line-height:1.75">'+esc(q.explain)+'</p>'
+        +'<button type="button" class="btn btn-p btn-block" data-act="quiz-next">'+(quizRun.idx+1>=quizRun.qs.length?"睇成績":"下一題 →")+'</button></div>';
+    }
+    h+='<button type="button" class="dim" style="text-decoration:underline;margin-top:16px;padding:8px 0" data-act="quiz-quit">退出測驗（唔記錄）</button>';
+    return h;
+  }
+  var wrong=lastWrong(), best=quizBest();
+  var h='<h1>自測測驗</h1><p class="dim">題庫 '+QUIZ.length+' 題，涵蓋干支、五行、強弱、調候、十神、格局、刑沖、大運流年、六親財官。</p>';
+  if(quizFinished){
+    h+='<div class="card" style="border:2px solid var(--accent);text-align:center;margin-top:18px;padding:22px">'
+      +'<p style="font-family:var(--serif);font-size:32px;font-weight:700;margin:0">'+quizFinished.score+' / '+quizFinished.total+'</p>'
+      +'<p class="dim">'+(quizFinished.wrong.length===0?"全對，框架入晒腦 ✓":"錯咗 "+quizFinished.wrong.length+" 題，下面可以重溫錯題。")+'</p></div>';
+  }
+  h+='<div style="display:grid;gap:12px;margin-top:18px">'
+    +'<button type="button" class="btn btn-p" style="padding:14px;font-size:18px" data-act="quiz-start" data-v="10">隨機 10 題</button>'
+    +'<button type="button" class="btn btn-o" style="padding:14px;font-size:18px" data-act="quiz-start" data-v="all">全部 '+QUIZ.length+' 題</button>'
+    +'<button type="button" class="btn btn-n" style="padding:14px;font-size:18px" data-act="quiz-start" data-v="wrong"'+(wrong.length?"":" disabled")+'>錯題重溫'+(wrong.length?"（上次錯 "+wrong.length+" 題）":"（未有錯題紀錄）")+'</button>'
+    +'</div>'
+    +'<h2 class="sec">答題紀錄</h2>';
+  if(best)h+='<p style="font-weight:600">最高分（按比例）：'+best.score+' / '+best.total+'</p>';
+  if(!S.quizAttempts.length){
+    h+='<p class="dim">未做過測驗，做一次隨機 10 題試下。</p>';
+  }else{
+    h+='<ul class="list">'+S.quizAttempts.slice(0,10).map(function(a){
+      var d=new Date(a.ts);
+      var when=(d.getMonth()+1)+"月"+d.getDate()+"日 "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+      return '<li class="card" style="display:flex;justify-content:space-between;padding:11px 15px"><span>'+when+'</span><b>'+a.score+' / '+a.total+(a.wrong.length?" · 錯 "+a.wrong.length:" · 全對")+'</b></li>';
+    }).join("")+'</ul>';
+  }
+  if(wrong.length){
+    h+='<h2 class="sec">上次錯題一覽</h2><ul class="list">'
+      +QUIZ.filter(function(q){return wrong.indexOf(q.id)>=0;}).map(function(q){
+        return '<li class="card"><p style="font-weight:600;margin:0">'+esc(q.q)+'</p>'
+          +'<p class="small dim">答案：'+esc(q.options[q.answer])+'。'+esc(q.explain)+'</p></li>';
+      }).join("")+'</ul>';
+  }
+  return h;
+}
+
+/* ---------- 練習 ---------- */
+var PILLAR_NAMES=["年柱","月柱","日柱","時柱"];
+function newDrill(){
+  var day=STEMS[Math.floor(Math.random()*STEMS.length)].name;
+  var other=STEMS[Math.floor(Math.random()*STEMS.length)].name;
+  if(other===day)other=STEMS[(STEMS.findIndex(function(s){return s.name===day;})+3)%STEMS.length].name;
+  var answer=tenGod(day,other);
+  var all=["比肩","劫財","食神","傷官","正財","偏財","正官","七殺","正印","偏印"];
+  var options=shuffle([answer].concat(shuffle(all.filter(function(g){return g!==answer;})).slice(0,3)));
+  return{day:day,other:other,answer:answer,options:options};
+}
+function drillHTML(){
+  if(!drill)drill=newDrill();
+  var h='<h2 class="sec">十神推導練習</h2><div class="card" style="text-align:center;padding:22px">'
+    +'<p class="small dim" style="margin:0">今節答啱 '+drillRight+' / '+drillTotal+' · 連續答啱 '+drillStreak+'</p>'
+    +'<p style="font-family:var(--serif);font-size:24px;font-weight:700;line-height:1.6">日干 <span style="color:var(--accent)">'+drill.day+'</span> 見 <span style="color:var(--accent)">'+drill.other+'</span>，係咩十神？</p>'
+    +'<div class="grid2">'
+    +drill.options.map(function(g){
+      var cls="opt";cls=cls.replace("opt","btn");
+      var style="border:2px solid var(--border);background:var(--bg);border-radius:16px;padding:13px;font-family:var(--serif);font-size:20px;font-weight:700";
+      if(drillPicked){
+        if(g===drill.answer)style="border:2px solid var(--green);background:color-mix(in srgb,var(--green) 12%,var(--surface));border-radius:16px;padding:13px;font-family:var(--serif);font-size:20px;font-weight:700";
+        else if(g===drillPicked)style="border:2px solid var(--red);background:color-mix(in srgb,var(--red) 10%,var(--surface));border-radius:16px;padding:13px;font-family:var(--serif);font-size:20px;font-weight:700";
+        else style+=";opacity:.55";
+      }
+      return '<button type="button" style="'+style+'" data-act="drill-pick" data-v="'+g+'"'+(drillPicked?" disabled":"")+'>'+g
+        +(drillPicked&&g===drill.answer?" ✓":"")+(drillPicked===g&&g!==drill.answer?" ✗":"")+'</button>';
+    }).join("")+'</div>';
+  if(drillPicked){
+    h+='<p style="line-height:1.8;margin-top:16px">'+(drillPicked===drill.answer?"答啱 ✓ ":"係「"+drill.answer+"」。")
+      +drill.day+'（'+stemOf(drill.day).element+'）對 '+drill.other+'（'+stemOf(drill.other).element+'）：'
+      +esc(relationText(drill.day,drill.other))+' → '+drill.answer+'。</p>'
+      +'<button type="button" class="btn btn-p" style="padding:11px 34px;font-size:18px" data-act="drill-next">下一題</button>';
+  }
+  return h+'</div>';
+}
+var WS_FIELDS=[
+  ["pillars","一、四柱骨架","年月日時干支、日主、月支提綱、藏干、刑沖會合"],
+  ["strength","二、強弱調候","得令／得地／得勢、寒暖燥濕、扶抑定強弱"],
+  ["pattern","三、格局形象","月令取格、成格破格救應、專旺從勢並強普通、用神忌神"],
+  ["luck","四、歲運引動","大運順逆起運、四鏡檢查、引動邊柱邊十神"],
+  ["conclusion","結論","分傾向、應期、救應、不確定；六親／財官／個性事業婚姻健康"]
+];
+function worksheetHTML(sheet){
+  var uid=sheet?"ws-"+sheet.id:"ws-new";
+  var open=sheet?!!openSheets[sheet.id]:openSheets["new"]!==false;
+  var val=function(k){return sheet?esc(sheet[k]||""):"";};
+  var h='<section class="card" style="margin-bottom:14px">'
+    +'<button type="button" style="display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;gap:10px" data-act="ws-toggle" data-v="'+(sheet?sheet.id:"new")+'" aria-expanded="'+open+'">'
+    +'<b style="font-family:var(--serif);font-size:18px">'+(sheet?esc(sheet.title):"＋ 新工作表")+'</b>'
+    +'<span class="small dim">'+(sheet?"更新於 "+new Date(sheet.updated).toLocaleDateString("zh-HK")+" · ":"")+(open?"收起":"展開")+'</span></button>';
+  if(open){
+    h+='<label class="flab" for="'+uid+'-title">工作表名稱</label>'
+      +'<input class="txt" id="'+uid+'-title" data-ws="title" placeholder="例如：練習命盤一（甲木日主）" value="'+val("title")+'">'
+      +WS_FIELDS.map(function(f){
+        return '<label class="flab" for="'+uid+'-'+f[0]+'">'+f[1]+'</label><p class="tiny dim" style="margin:0">'+f[2]+'</p>'
+          +'<textarea class="txt" id="'+uid+'-'+f[0]+'" data-ws="'+f[0]+'" rows="3">'+val(f[0])+'</textarea>';
+      }).join("")
+      +'<div class="navrow"><button type="button" class="btn btn-p" data-act="ws-save" data-v="'+(sheet?sheet.id:"new")+'">'+(sheet?"儲存修改":"儲存工作表")+'</button>';
+    if(sheet){
+      h+=confirmDeleteId===sheet.id
+        ?'<button type="button" class="btn" style="background:var(--red);color:#fff;flex:0 0 auto" data-act="ws-delete" data-v="'+sheet.id+'">確認刪除</button>'
+        :'<button type="button" class="btn" style="border:1px solid var(--red);color:var(--red);background:var(--surface);flex:0 0 auto" data-act="ws-del-ask" data-v="'+sheet.id+'">刪除</button>';
+    }
+    h+='</div>';
+  }
+  return h+'</section>';
+}
+function viewPractice(){
+  var dayStem=S.stems[2]||"甲";
+  var h='<h1>練習</h1>'
+    +'<h2 class="sec">干支標十神（練習工具）</h2>'
+    +'<p class="dim" style="line-height:1.75">自己揀年月日時干支，自動以日干為我標十神同藏干。呢個係練習工具，唔係曆法排盤引擎——真排盤要核對立春、節氣同子時。</p>'
+    +'<div class="pillars">'
+    +PILLAR_NAMES.map(function(name,i){
+      var st=stemOf(S.stems[i]), br=branchOf(S.branches[i]);
+      return '<div class="pillar"><div class="pn">'+name+(i===2?" ★":"")+'</div>'
+        +'<label class="sr" for="stem-'+i+'">'+name+'天干</label>'
+        +'<select class="ganzhi" id="stem-'+i+'" data-gz="stem" data-i="'+i+'">'
+        +STEMS.map(function(s){return '<option value="'+s.name+'"'+(s.name===S.stems[i]?" selected":"")+'>'+s.name+'</option>';}).join("")+'</select>'
+        +'<div class="god" style="color:'+ELEMENT_COLOR[st.element]+'">'+(i===2?"日主":tenGod(dayStem,S.stems[i]))+'</div>'
+        +'<label class="sr" for="branch-'+i+'">'+name+'地支</label>'
+        +'<select class="ganzhi" id="branch-'+i+'" data-gz="branch" data-i="'+i+'">'
+        +BRANCHES.map(function(b){return '<option value="'+b.name+'"'+(b.name===S.branches[i]?" selected":"")+'>'+b.name+'</option>';}).join("")+'</select>'
+        +'<div class="hidden-gan">'+(i===1?"月支提綱<br>":"")+'藏 '+br.hidden.map(function(x){return x+"("+tenGod(dayStem,x)+")";}).join(" ")+'</div></div>';
+    }).join("")+'</div>';
+  var ds=stemOf(dayStem);
+  h+='<p class="card" style="line-height:1.8;margin-top:14px">日主 <b style="font-family:var(--serif)">'+dayStem+'</b>（'+(ds.yin?"陰":"陽")+ds.element+'，'+ds.image+'）。先睇月支提綱定季節，再用強弱三看、調候、格局一步步嚟——去下面工作表寫低分析。</p>'
+    +drillHTML()
+    +'<h2 class="sec">附錄工作表</h2>'
+    +'<p class="dim">四區填寫：四柱骨架、強弱調候、格局形象、歲運引動，加結論。可以存多份，逐個命盤練習。存喺呢部裝置，唔同雲端版同步。</p>'
+    +worksheetHTML(null)
+    +S.worksheets.map(worksheetHTML).join("");
+  return h;
+}
+
+/* ---------- 事件 ---------- */
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-act]");
+  if(!t)return;
+  var act=t.getAttribute("data-act"), v=t.getAttribute("data-v");
+  if(act==="tab")go(v);
+  else if(act==="chapter")openChapter(v);
+  else if(act==="course-list"){chapterId=null;render(true);}
+  else if(act==="notice-x"){notice="";render(false);}
+  else if(act==="hint"){revealed[Number(v)]=true;render(false);}
+  else if(act==="toggle-done"){
+    var i=S.done.indexOf(v);
+    if(i>=0)S.done.splice(i,1);else S.done.push(v);
+    save();render(false);
+  }
+  else if(act==="card-filter"){cardFilter=v;cardPos=0;cardFlipped=false;render(false);}
+  else if(act==="card-shuffle"){cardOrder=shuffle(cardOrder);cardPos=0;cardFlipped=false;render(false);}
+  else if(act==="card-flip"){cardFlipped=!cardFlipped;render(false);}
+  else if(act==="card-move"){
+    var deck=cardDeck();
+    cardPos=Math.max(0,Math.min(deck.length-1,cardPos+Number(v)));
+    cardFlipped=false;render(false);
+  }
+  else if(act==="card-mark"){
+    var deck2=cardDeck(),card=deck2[cardPos];
+    if(card){S.cards[card.id]=v;save();cardFlipped=false;if(cardPos<deck2.length-1)cardPos++;}
+    render(false);
+  }
+  else if(act==="quiz-start"){
+    if(v==="10")startQuiz(shuffle(QUIZ).slice(0,10));
+    else if(v==="all")startQuiz(shuffle(QUIZ));
+    else if(v==="wrong")startQuiz(QUIZ.filter(function(q){return lastWrong().indexOf(q.id)>=0;}));
+  }
+  else if(act==="quiz-pick"){
+    if(!quizRun||quizRun.picked!==null)return;
+    var q=quizRun.qs[quizRun.idx],i=Number(v);
+    quizRun.picked=i;
+    if(i===q.answer)quizRun.score++;else quizRun.wrong.push(q.id);
+    render(false);
+  }
+  else if(act==="quiz-next"){
+    if(!quizRun)return;
+    if(quizRun.idx+1>=quizRun.qs.length){
+      var rec={score:quizRun.score,total:quizRun.qs.length,wrong:quizRun.wrong.slice(),ts:Date.now()};
+      S.quizAttempts.unshift(rec);S.quizAttempts=S.quizAttempts.slice(0,50);save();
+      quizFinished=rec;quizRun=null;render(true);
+    }else{quizRun.idx++;quizRun.picked=null;render(true);}
+  }
+  else if(act==="quiz-quit"){quizRun=null;render(true);}
+  else if(act==="drill-pick"){
+    if(drillPicked)return;
+    drillPicked=v;drillTotal++;
+    if(v===drill.answer){drillRight++;drillStreak++;}else drillStreak=0;
+    render(false);
+  }
+  else if(act==="drill-next"){drill=newDrill();drillPicked=null;render(false);}
+  else if(act==="ws-toggle"){
+    if(v==="new")openSheets["new"]=openSheets["new"]===false?true:false;
+    else openSheets[v]=!openSheets[v];
+    render(false);
+  }
+  else if(act==="ws-save"){
+    var section=t.closest("section");
+    var get=function(k){var el=section.querySelector('[data-ws="'+k+'"]');return el?el.value:"";};
+    var title=get("title").trim();
+    if(!title){notice="請先填工作表名稱，例如「練習命盤一」。";render(false);return;}
+    var data={title:title,pillars:get("pillars"),strength:get("strength"),pattern:get("pattern"),luck:get("luck"),conclusion:get("conclusion"),updated:Date.now()};
+    if(v==="new"){data.id=Date.now();S.worksheets.unshift(data);openSheets[data.id]=true;}
+    else{
+      var sheet=S.worksheets.filter(function(s){return String(s.id)===v;})[0];
+      if(sheet)Object.assign(sheet,data);
+    }
+    save();notice="工作表已儲存 ✓（存喺呢部裝置）";render(false);
+  }
+  else if(act==="ws-del-ask"){confirmDeleteId=isNaN(Number(v))?v:Number(v);render(false);}
+  else if(act==="ws-delete"){
+    S.worksheets=S.worksheets.filter(function(s){return String(s.id)!==v;});
+    confirmDeleteId=null;save();notice="工作表已刪除。";render(false);
+  }
+});
+document.addEventListener("input",function(e){
+  if(e.target.id==="search"){searchQ=e.target.value;render(false);}
+});
+document.addEventListener("change",function(e){
+  var t=e.target;
+  var gz=t.getAttribute&&t.getAttribute("data-gz");
+  if(gz){
+    var i=Number(t.getAttribute("data-i"));
+    if(gz==="stem")S.stems[i]=t.value;else S.branches[i]=t.value;
+    save();render(false);
+  }
+});
+render(false);
+
+</script>
+</body>
+</html>
